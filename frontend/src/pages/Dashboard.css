@@ -1,105 +1,571 @@
-.dashboard-page { padding: 40px 0 70px; }
-.dashboard-heading h1 { margin: 0 0 6px; color: #262626; }
-.dashboard-heading p { color: #777; }
-.dashboard-status { padding: 40px 0; text-align: center; }
-.dashboard-error { color: #b42318; }
-.dashboard-notice { padding: 12px; border-radius: 8px; background: #eef1ff; color: #4657e8; }
-.dashboard-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 24px 0; }
-.dashboard-summary-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid #e1e5ef; border-radius: 10px; background: #fff; }
-.dashboard-summary-card span { color: #777; font-size: 13px; }
-.dashboard-summary-card strong { color: #4f63df; font-size: 24px; }
-.dashboard-section { margin-top: 20px; padding: 20px; border: 1px solid #e1e5ef; border-radius: 10px; background: #fff; }
-.dashboard-appointment-row, .admin-doctor-row { display: grid; grid-template-columns: 1fr 1fr auto auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf0f6; }
-.dashboard-appointment-row:last-child, .admin-doctor-row:last-child { border-bottom: 0; }
-.availability-editor { display: grid; gap: 12px; margin-top: 12px; }
+.dashboard-page {
+  --dashboard-ink: #17324d;
+  --dashboard-muted: #687f93;
+  --dashboard-blue: #2879c7;
+  --dashboard-blue-dark: #1d5e9f;
+  --dashboard-line: #e2edf4;
+  --dashboard-surface: #fff;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 38px 0 72px;
+  color: var(--dashboard-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard-heading {
+  margin-bottom: 24px;
+}
+
+.dashboard-heading h1 {
+  margin: 0 0 7px;
+  color: #153451;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.dashboard-heading p {
+  color: var(--dashboard-muted);
+  font-size: 15px;
+}
+
+.dashboard-status {
+  padding: 48px 16px;
+  color: var(--dashboard-muted);
+  text-align: center;
+}
+
+.dashboard-error {
+  color: #b42332;
+}
+
+.dashboard-notice {
+  margin: 0 0 20px;
+  padding: 13px 16px;
+  border: 1px solid #cce9dc;
+  border-radius: 12px;
+  background: #effaf4;
+  color: #236d4a;
+  font-size: 14px;
+}
+
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 16px;
+  margin: 0 0 26px;
+}
+
+.dashboard-summary-card {
+  position: relative;
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 16px;
+  background: var(--dashboard-surface);
+  box-shadow: 0 5px 18px rgba(27, 73, 110, 0.045);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.dashboard-summary-card::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: #72c6aa;
+  content: "";
+}
+
+.dashboard-summary-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9deed;
+  box-shadow: 0 12px 26px rgba(27, 73, 110, 0.09);
+}
+
+.dashboard-summary-card span {
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.dashboard-summary-card strong {
+  color: var(--dashboard-blue-dark);
+  font-size: 29px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.dashboard-section {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--dashboard-line);
+  border-radius: 17px;
+  background: var(--dashboard-surface);
+  box-shadow: 0 7px 22px rgba(27, 73, 110, 0.045);
+}
+
+.dashboard-section h2 {
+  margin: 0 0 20px;
+  color: #193b58;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.dashboard-section h3 {
+  margin: 4px 0 2px;
+  color: #214766;
+  font-size: 16px;
+}
+
+.dashboard-section > p {
+  color: var(--dashboard-muted);
+  font-size: 14px;
+}
+
+.dashboard-appointment-row,
+.admin-doctor-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(120px, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 4px;
+  border-bottom: 1px solid #edf3f7;
+}
+
+.dashboard-appointment-row:last-child,
+.admin-doctor-row:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-appointment-row strong,
+.admin-doctor-row strong {
+  color: #244661;
+  font-size: 14px;
+}
+
+.dashboard-appointment-row > span,
+.admin-doctor-row > span {
+  min-width: 0;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.appointment-status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eaf3ff;
+  color: #2864a2 !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.appointment-status.status-pending {
+  background: #fff5df;
+  color: #966513 !important;
+}
+
+.appointment-status.status-confirmed,
+.appointment-status.status-completed {
+  background: #eaf8f0;
+  color: #24744d !important;
+}
+
+.appointment-status.status-cancelled {
+  background: #fff0ef;
+  color: #b13d34 !important;
+}
+
+.availability-editor {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
 .day-card-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
   width: 100%;
-  box-sizing: border-box;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .day-card {
-  min-height: 64px;
   min-width: 0;
-  width: 100%;
-  border: 2px solid #d8deea;
-  border-radius: 12px;
-  background: #f7f8fa;
-  color: #525966;
-  box-shadow: none;
+  min-height: 62px;
+  padding: 10px;
+  border: 1px solid #dce8f0;
+  border-radius: 13px;
+  background: #f7fafc;
+  color: #597187;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 650;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .day-card span {
   display: block;
   width: 100%;
   white-space: nowrap;
-  overflow: visible;
 }
 
 .day-card:hover {
-  border-color: #8d99ff;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  border-color: #83b9e4;
+  background: #f0f8ff;
+}
+
+.day-card:focus-visible,
+.dashboard-page button:focus-visible,
+.navbar button:focus-visible,
+.navbar a:focus-visible {
+  outline: 3px solid rgba(48, 132, 201, 0.3);
+  outline-offset: 2px;
 }
 
 .day-card.active {
-  border-color: #5f6fff;
-  background: #5f6fff;
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(95, 111, 255, 0.22);
-}
-.availability-editor input, .dashboard-section select, .add-doctor-form input { padding: 10px; border: 1px solid #d5d9e2; border-radius: 7px; }
-.availability-editor button, .admin-doctor-row button, .dashboard-profile-button, .add-doctor-form button { padding: 10px 14px; border: 0; border-radius: 7px; background: #5f6fff; color: #fff; cursor: pointer; }
-.admin-doctor-row button.danger { background: #b42318; }
-.add-doctor-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.add-doctor-form button { grid-column: 1 / -1; }
-.dashboard-profile-button { margin-top: 20px; }
-.add-doctor-account-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-.add-doctor-account-form input,
-.add-doctor-account-form select,
-.add-doctor-account-form button { padding: 10px; border: 1px solid #d5d9e2; border-radius: 7px; }
-.add-doctor-account-form button { border: 0; background: #5f6fff; color: #fff; cursor: pointer; }
-.doctor-account-list { display: grid; gap: 4px; }
-.admin-review-list { display: grid; gap: 10px; }
-.admin-review-row { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf0f6; }
-.admin-review-row span { color: #666; }
-.admin-review-row button { padding: 9px 12px; border: 0; border-radius: 7px; background: #b42318; color: #fff; cursor: pointer; }
-@media (max-width: 700px) {
-  .admin-review-row { grid-template-columns: 1fr; }
+  border-color: #2e80c5;
+  background: #eaf5ff;
+  color: #1d639f;
+  box-shadow: inset 0 0 0 1px #2e80c5, 0 5px 13px rgba(39, 121, 190, 0.1);
 }
 
-.medical-record-list { display: grid; gap: 10px; }
-.medical-record-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf0f6; }
-.medical-record-row div { display: flex; flex-direction: column; gap: 4px; }
-.medical-record-row span { color: #777; font-size: 13px; }
-.medical-record-row button { padding: 9px 12px; border: 0; border-radius: 7px; background: #5f6fff; color: #fff; cursor: pointer; }
-.prescription-form, .report-upload-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-.prescription-form textarea, .prescription-form input, .prescription-form select, .prescription-form button,
-.report-upload-form input, .report-upload-form select, .report-upload-form button { padding: 10px; border: 1px solid #d5d9e2; border-radius: 7px; }
-.prescription-form textarea { min-height: 70px; }
-.prescription-form button, .report-upload-form button { border: 0; background: #5f6fff; color: #fff; cursor: pointer; }
-@media (max-width: 700px) {
-  .prescription-form, .report-upload-form { grid-template-columns: 1fr; }
-  .medical-record-row { align-items: flex-start; flex-direction: column; }
+.availability-editor label {
+  display: grid;
+  max-width: 480px;
+  gap: 7px;
+  color: #587187;
+  font-size: 13px;
+  font-weight: 600;
 }
-@media (max-width: 700px) {
-  .dashboard-appointment-row, .admin-doctor-row { grid-template-columns: 1fr; }
-  .add-doctor-form { grid-template-columns: 1fr; }
-  .add-doctor-account-form { grid-template-columns: 1fr; }
+
+.dashboard-page input,
+.dashboard-page select,
+.dashboard-page textarea {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d6e3ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #24435d;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.dashboard-page input::placeholder,
+.dashboard-page textarea::placeholder {
+  color: #91a2b1;
+}
+
+.dashboard-page input:focus,
+.dashboard-page select:focus,
+.dashboard-page textarea:focus {
+  border-color: #56a0d4;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(56, 143, 204, 0.13);
+}
+
+.dashboard-page input[type="file"] {
+  padding: 8px;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-page button:not(.day-card) {
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--dashboard-blue);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-page button:not(.day-card):hover {
+  transform: translateY(-1px);
+  background: var(--dashboard-blue-dark);
+  box-shadow: 0 5px 13px rgba(29, 94, 159, 0.18);
+}
+
+.dashboard-page button.danger,
+.admin-doctor-row button.danger,
+.admin-review-row button {
+  background: #fff1ef;
+  color: #b13d34;
+}
+
+.dashboard-page button.danger:hover,
+.admin-doctor-row button.danger:hover,
+.admin-review-row button:hover {
+  background: #ffe2de;
+  box-shadow: 0 4px 12px rgba(177, 61, 52, 0.1);
+}
+
+.dashboard-page select {
+  width: 100%;
+  max-width: 440px;
+  cursor: pointer;
+}
+
+.add-doctor-form,
+.add-doctor-account-form,
+.prescription-form,
+.report-upload-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.prescription-form textarea,
+.add-doctor-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.prescription-form button,
+.report-upload-form button,
+.add-doctor-form button,
+.add-doctor-account-form button {
+  justify-self: start;
+}
+
+.add-doctor-form button,
+.prescription-form button {
+  grid-column: 1 / -1;
+}
+
+.doctor-account-list,
+.admin-review-list,
+.medical-record-list,
+.admin-doctor-list {
+  display: grid;
+  gap: 0;
+}
+
+.account-toggle.is-on {
+  border: 1px solid #bfe7d2 !important;
+  background: #eaf8f0 !important;
+  color: #24744d !important;
+}
+
+.account-toggle.is-off {
+  border: 1px solid #cfe0ee !important;
+  background: #eef6fc !important;
+  color: #376d97 !important;
+}
+
+.admin-review-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 4px;
+  border-bottom: 1px solid #edf3f7;
+}
+
+.admin-review-row:last-child {
+  border-bottom: 0;
+}
+
+.admin-review-row strong {
+  color: #244661;
+  font-size: 14px;
+}
+
+.admin-review-row span {
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.medical-record-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 4px;
+  border-bottom: 1px solid #edf3f7;
+}
+
+.medical-record-row:last-child {
+  border-bottom: 0;
+}
+
+.medical-record-row div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.medical-record-row strong {
+  color: #244661;
+  font-size: 14px;
+}
+
+.medical-record-row span {
+  color: var(--dashboard-muted);
+  font-size: 13px;
+}
+
+.dashboard-profile-button {
+  margin-top: 24px;
+}
+
+.dashboard-section table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dashboard-section th,
+.dashboard-section td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf3f7;
+}
+
+.dashboard-section th {
+  background: #f3f8fb;
+  color: #49677f;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.dashboard-section td {
+  color: #456178;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding: 28px 0 52px;
+  }
+
+  .dashboard-section {
+    padding: 20px;
+  }
+
+  .dashboard-appointment-row,
+  .admin-doctor-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dashboard-appointment-row > span,
+  .admin-doctor-row > span {
+    grid-column: 1;
+  }
+
+  .dashboard-appointment-row > button,
+  .admin-doctor-row > button {
+    grid-row: span 2;
+  }
+
+  .admin-review-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .admin-review-row span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
   .day-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
 }
 
-@media (min-width: 701px) and (max-width: 1050px) {
-  .day-card-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+@media (max-width: 520px) {
+  .dashboard-page {
+    padding-top: 22px;
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dashboard-summary-card {
+    min-height: 105px;
+    padding: 15px;
+    border-radius: 13px;
+  }
+
+  .dashboard-summary-card strong {
+    font-size: 25px;
+  }
+
+  .dashboard-section {
+    margin-top: 14px;
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .dashboard-section h2 {
+    margin-bottom: 15px;
+    font-size: 17px;
+  }
+
+  .add-doctor-form,
+  .add-doctor-account-form,
+  .prescription-form,
+  .report-upload-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .add-doctor-form button,
+  .prescription-form button {
+    grid-column: auto;
+  }
+
+  .medical-record-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .medical-record-row button {
+    width: 100%;
+  }
+
+  .admin-review-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .admin-review-row span {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .admin-review-row button {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page *,
+  .dashboard-page *::before,
+  .dashboard-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

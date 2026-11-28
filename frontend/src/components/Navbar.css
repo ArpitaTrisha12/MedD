@@ -9,20 +9,24 @@
 
   width: 100%;
   max-width: 100%;
-  padding: 16px 3%;
+  padding: 15px 3%;
   margin: 0 0 20px;
 
-  border-bottom: 1px solid #dedede;
+  border: 1px solid #e3edf3;
+  border-radius: 0 0 18px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 5px 20px rgba(27, 73, 110, 0.055);
 
   position: relative;
   z-index: 100;
   box-sizing: border-box;
+  backdrop-filter: blur(12px);
 }
 
 /* Logo */
 
 .logo {
-  width: 180px;
+  width: 170px;
   cursor: pointer;
   object-fit: contain;
 }
@@ -32,7 +36,7 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 8px;
 
   list-style: none;
   margin: 0;
@@ -40,46 +44,47 @@
 }
 
 .nav-link {
-  color: #333;
+  color: #49667d;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 650;
   position: relative;
-  padding-bottom: 7px;
-  transition: color 0.3s ease;
+  padding: 10px 12px;
+  border-radius: 9px;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .nav-link:hover {
-  color: #5f6fff;
+  color: #1d639f;
+  background: #eff7fc;
 }
 
-.nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #5f6fff;
+.nav-link.active {
+  color: #1d639f;
+  background: #eaf5fb;
 }
 
 /* Create Account Button */
 
 .create-account {
-  background: #5f6fff;
+  background: #2879c7;
   color: white;
-  border: 1px solid #5f6fff;
+  border: 1px solid #2879c7;
   padding: 11px 23px;
-  border-radius: 25px;
+  border-radius: 12px;
   cursor: pointer;
   font-size: 14px;
-  font-weight: 500;
-  transition: all 0.3s ease;
+  font-weight: 650;
+  box-shadow: 0 4px 11px rgba(40, 121, 199, 0.18);
+  transition: all 0.2s ease;
 }
 
 .create-account:hover {
-  background: white;
-  color: #5f6fff;
+  background: #1d5e9f;
+  border-color: #1d5e9f;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 15px rgba(40, 121, 199, 0.24);
 }
 
 /* Profile */
@@ -97,16 +102,18 @@
   height: 42px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #eeeeee;
-  transition: border-color 0.3s ease;
+  border: 2px solid #d5e9f5;
+  box-shadow: 0 2px 6px rgba(27, 73, 110, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .navbar-profile-image:hover {
-  border-color: #5f6fff;
+  border-color: #50a1d6;
+  box-shadow: 0 0 0 3px rgba(80, 161, 214, 0.14);
 }
 
 .profile-arrow {
-  color: #777;
+  color: #668198;
   font-size: 11px;
 }
 
@@ -116,33 +123,33 @@
   position: absolute;
   top: 52px;
   right: 0;
-  width: 205px;
+  width: 220px;
 
   background: white;
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
+  border: 1px solid #e1ebf2;
+  border-radius: 13px;
   padding: 12px 0;
 
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 32px rgba(25, 59, 88, 0.16);
   z-index: 200;
 }
 
 .dropdown-user {
   padding: 8px 17px;
   font-weight: 600;
-  color: #222;
+  color: #24435d;
 }
 
 .dropdown-user small {
   display: block;
   margin-top: 4px;
-  color: #777;
+  color: #71879a;
   font-weight: 400;
 }
 
 .profile-dropdown hr {
   border: 0;
-  border-top: 1px solid #eeeeee;
+  border-top: 1px solid #edf2f6;
   margin: 8px 0;
 }
 
@@ -155,15 +162,15 @@
   background: white;
   border: none;
 
-  color: #444;
+  color: #49667d;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
 .profile-dropdown button:hover {
-  background: #f0f2ff;
-  color: #5f6fff;
+  background: #eff7fc;
+  color: #1d639f;
 }
 
 .profile-dropdown .logout-option {
@@ -195,6 +202,7 @@
 @media (max-width: 700px) {
   .navbar {
     padding: 14px 4%;
+    border-radius: 0 0 14px 14px;
   }
 
   .logo {

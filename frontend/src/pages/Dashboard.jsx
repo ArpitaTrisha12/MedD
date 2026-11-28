@@ -334,7 +334,9 @@ const Dashboard = () => {
                 <strong>
                   {appointment.appointmentDate} at {formatTime12Hour(appointment.appointmentTime)}
                 </strong>
-                <span>{appointment.status}</span>
+                <span className={`appointment-status status-${appointment.status.toLowerCase()}`}>
+                  {appointment.status}
+                </span>
                 {dashboard.role === 'Doctor' && appointment.status === 'Pending' && (
                   <button type="button" onClick={() => confirmPendingAppointment(appointment._id)}>
                     Confirm
@@ -550,7 +552,11 @@ const Dashboard = () => {
                 <div className="admin-doctor-row" key={account._id}>
                   <strong>{account.fullName}</strong>
                   <span>{account.email} • {account.doctorId}</span>
-                  <button type="button" onClick={() => toggleDoctorAccount(account)}>
+                  <button
+                    type="button"
+                    className={`account-toggle ${account.isActive ? 'is-on' : 'is-off'}`}
+                    onClick={() => toggleDoctorAccount(account)}
+                  >
                     {account.isActive ? 'Deactivate' : 'Activate'}
                   </button>
                   <button type="button" className="danger" onClick={() => removeDoctorAccount(account)}>
