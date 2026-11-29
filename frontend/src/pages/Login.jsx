@@ -67,7 +67,9 @@ const Login = () => {
     } catch (requestError) {
       setFormMessage(
         requestError.response?.data?.message ||
-        'Unable to sign in. Please try again.'
+        (requestError.response
+          ? 'Unable to sign in. Please try again.'
+          : 'Unable to reach the MedD sign-in service. Check that the backend is running and try again.')
       )
     }
   }

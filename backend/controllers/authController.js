@@ -105,12 +105,23 @@ export const login = async (req, res, next) => {
         : Admin
     const account = await Account.findOne({ email: normalizedEmail }).select('+passwordHash')
 
-    const passwordMatches = account?.passwordHash
-      ? await bcrypt.compare(password, account.passwordHash)
-      : false
+    if (!account) {
+      return res.status(401).json({
+        message: `No ${role} account was found for this email. Check that you selected the correct account type.`,
+      })
+    }
 
-    if (!account || !account.isActive || !passwordMatches) {
-      return res.status(401).json({ message: 'Incorrect email, password or account type.' })
+    if (!account.isActive) {
+      return res.status(403).json({ message: 'This account is inactive. Contact support for assistance.' })
+    }
+
+    if (!account.passwordHash) {
+      return res.status(500).json({ message: 'Password sign-in is not configured for this account.' })
+    }
+
+    const passwordMatches = await bcrypt.compare(password, account.passwordHash)
+    if (!passwordMatches) {
+      return res.status(401).json({ message: 'Incorrect password.' })
     }
 
     setSessionCookie(res, account, role)
