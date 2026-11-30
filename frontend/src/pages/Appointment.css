@@ -9,18 +9,18 @@
 
 .appointment-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 370px) minmax(320px, 1fr);
+  grid-template-columns: minmax(340px, 420px) minmax(380px, 1fr);
   gap: 24px;
   align-items: start;
-  max-width: 1160px;
+  max-width: 1240px;
   margin: 0 auto;
 }
 
 .appointment-layout.has-published-notice {
   grid-template-columns:
-    minmax(260px, 1fr)
-    minmax(220px, 0.9fr)
-    minmax(320px, 1.8fr);
+    minmax(300px, 1.15fr)
+    minmax(230px, 0.9fr)
+    minmax(340px, 1.8fr);
 }
 
 .appointment-doctor-card,
@@ -65,7 +65,7 @@
 }
 
 .appointment-doctor-image {
-  height: 270px;
+  height: 300px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -110,7 +110,7 @@
 }
 
 .appointment-doctor-info {
-  padding: 24px;
+  padding: 28px;
   color: #203746;
   background: linear-gradient(155deg, #e5f3fa 0%, #ffffff 54%);
 }
@@ -146,16 +146,18 @@
 
 .appointment-day-card-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 10px;
   width: 100%;
   box-sizing: border-box;
 }
 
 .appointment-day-card {
-  min-height: 44px;
+  min-height: 46px;
   min-width: 0;
   width: 100%;
+  box-sizing: border-box;
+  padding: 5px 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,11 +165,11 @@
   border-radius: 9px;
   background: #e5f3fa;
   color: #173b57;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
-  overflow: visible;
+  line-height: 1.2;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
@@ -186,15 +188,19 @@
 
 @media (max-width: 1050px) {
   .appointment-day-card-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+    gap: 9px;
   }
 }
 
 @media (max-width: 500px) {
+  .appointment-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .appointment-day-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+    gap: 8px;
   }
 }
 
