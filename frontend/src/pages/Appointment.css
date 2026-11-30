@@ -1,23 +1,27 @@
 .appointment-page {
-  padding: 40px 0 70px;
+  min-height: calc(100vh - 100px);
+  padding: 36px 0 72px;
   background:
-    radial-gradient(circle at 12% 8%, rgba(16, 132, 116, 0.08), transparent 28%),
-    radial-gradient(circle at 88% 18%, rgba(34, 171, 148, 0.06), transparent 24%);
+    radial-gradient(circle at 12% 8%, rgba(15, 157, 145, 0.11), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(23, 59, 87, 0.07), transparent 24%),
+    #f5f9fc;
 }
 
 .appointment-layout {
   display: grid;
-  grid-template-columns: minmax(260px, 380px) minmax(320px, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(280px, 370px) minmax(320px, 1fr);
+  gap: 24px;
   align-items: start;
+  max-width: 1160px;
+  margin: 0 auto;
 }
 
 .appointment-doctor-card,
 .appointment-booking-card {
-  border: 1px solid rgba(215, 220, 234, 0.9);
-  border-radius: 18px;
+  border: 1px solid #c8dce8;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 14px 38px rgba(35, 64, 110, 0.11);
+  box-shadow: 0 14px 36px rgba(23, 59, 87, 0.13);
   overflow: hidden;
   animation: appointment-card-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -31,8 +35,8 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 4px;
-  background: linear-gradient(90deg, #0c766d, #32b99a, #7ac9a5);
+  height: 6px;
+  background: linear-gradient(90deg, #173b57 0%, #0f9d91 58%, #e5f3fa 100%);
   background-size: 200% 100%;
   animation: appointment-gradient-flow 4s ease infinite;
 }
@@ -54,11 +58,13 @@
 }
 
 .appointment-doctor-image {
-  height: 260px;
+  height: 270px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: linear-gradient(145deg, #eef2ff, #dfeaff);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(15, 157, 145, 0.16), transparent 34%),
+    linear-gradient(145deg, #e5f3fa 0%, #d7efec 100%);
   position: relative;
   overflow: hidden;
 }
@@ -69,7 +75,7 @@
   width: 230px;
   height: 230px;
   border-radius: 50%;
-  background: rgba(95, 111, 255, 0.09);
+  background: rgba(15, 157, 145, 0.14);
   bottom: -150px;
   right: -80px;
   animation: appointment-soft-float 5s ease-in-out infinite;
@@ -97,22 +103,36 @@
 }
 
 .appointment-doctor-info {
-  padding: 22px;
-  color: #666;
+  padding: 24px;
+  color: #203746;
+  background: linear-gradient(155deg, #e5f3fa 0%, #ffffff 54%);
 }
 
 .appointment-speciality,
 .appointment-visiting-days {
-  color: #0c766d;
+  color: #173b57;
   font-weight: 600;
 }
 
+.appointment-speciality {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  margin: 0 0 5px !important;
+  padding: 4px 10px;
+  border: 1px solid #c4e0e9;
+  border-radius: 999px;
+  background: #e5f3fa;
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
 .appointment-visiting-section {
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 .appointment-visiting-label {
-  color: #444;
+  color: #173b57;
   font-weight: 700;
   margin-bottom: 8px !important;
 }
@@ -126,17 +146,17 @@
 }
 
 .appointment-day-card {
-  min-height: 46px;
+  min-height: 44px;
   min-width: 0;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #dde2ec;
-  border-radius: 10px;
-  background: #f4f5f7;
-  color: #525966;
-  font-size: 13px;
+  border: 1px solid #bdd7e5;
+  border-radius: 9px;
+  background: #e5f3fa;
+  color: #173b57;
+  font-size: 12px;
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
@@ -146,14 +166,15 @@
 
 .appointment-day-card:hover {
   transform: translateY(-2px);
-  border-color: #78baaa;
+  border-color: #0f9d91;
+  box-shadow: 0 5px 12px rgba(15, 157, 145, 0.15);
 }
 
 .appointment-day-card.active {
-  border-color: #0c766d;
-  background: linear-gradient(135deg, #168a78, #0c766d);
+  border-color: #0f9d91;
+  background: linear-gradient(135deg, #0f9d91, #087e78);
   color: #fff;
-  box-shadow: 0 7px 16px rgba(12, 118, 109, 0.22);
+  box-shadow: 0 6px 15px rgba(15, 157, 145, 0.3);
 }
 
 @media (max-width: 1050px) {
@@ -171,16 +192,17 @@
 }
 
 .appointment-doctor-info h1 {
-  margin: 5px 0 10px;
-  color: #262626;
-  font-size: 22px;
+  margin: 5px 0 12px;
+  color: #173b57;
+  font-size: 23px;
+  line-height: 1.25;
 }
 
 .appointment-visiting-section {
-  padding: 12px;
-  border: 1px solid #edf0f7;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #fbfcff, #f5f7ff);
+  padding: 14px;
+  border: 1px solid #cfe2ec;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5f9fc, #e5f3fa);
 }
 
 .appointment-doctor-info p {
@@ -193,35 +215,38 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 18px;
-  padding: 14px;
-  border: 1px solid #d5e9e3;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f3fbf8, #eaf6f2);
-  color: #444;
+  padding: 15px 16px;
+  border: 1px solid #a9d8d3;
+  border-left: 5px solid #0f9d91;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #e5f3fa 0%, #f5f9fc 100%);
+  color: #173b57;
+  box-shadow: 0 8px 18px rgba(23, 59, 87, 0.08);
 }
 
 .appointment-fee strong {
-  color: #0c766d;
-  font-size: 20px;
+  color: #0f9d91;
+  font-size: 22px;
 }
 
 .appointment-discount {
-  color: #22785a;
+  color: #176f69;
 }
 
 .appointment-booking-card {
-  padding: 28px;
+  padding: 30px;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(246, 251, 249, 0.98));
+    linear-gradient(145deg, #ffffff 0%, #f5f9fc 52%, #e5f3fa 100%);
 }
 
 .appointment-booking-card h2 {
-  margin: 5px 0 20px;
-  background: linear-gradient(90deg, #164b45, #168a78);
+  margin: 8px 0 24px;
+  background: linear-gradient(90deg, #173b57 0%, #0f9d91 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-size: 24px;
+  font-size: 26px;
+  line-height: 1.2;
 }
 
 .appointment-booking-heading > span {
@@ -229,10 +254,10 @@
   align-items: center;
   min-height: 24px;
   padding: 0 10px;
-  border: 1px solid #d4e9e3;
+  border: 1px solid #b9dbe6;
   border-radius: 999px;
-  background: #eff8f5;
-  color: #0c766d;
+  background: #e5f3fa;
+  color: #173b57;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -245,25 +270,27 @@
 
 .appointment-booking-card label {
   margin: 12px 0 8px;
-  color: #444;
+  color: #203746;
   font-size: 14px;
   font-weight: 600;
 }
 
 .appointment-booking-card input[type='date'] {
-  height: 46px;
-  padding: 0 12px;
-  border: 1px solid #d7ddea;
-  border-radius: 10px;
-  color: #333;
-  background: #fff;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #b8d2df;
+  border-radius: 11px;
+  color: #203746;
+  background: #ffffff;
+  font: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .appointment-booking-card input[type='date']:focus {
   outline: none;
-  border-color: #168a78;
-  box-shadow: 0 0 0 4px rgba(22, 138, 120, 0.11);
+  border-color: #0f9d91;
+  box-shadow: 0 0 0 4px rgba(15, 157, 145, 0.18);
   transform: translateY(-1px);
 }
 
@@ -291,27 +318,28 @@
 }
 
 .appointment-time-grid button {
-  height: 42px;
-  border: 1px solid #d7ddea;
-  border-radius: 10px;
-  background: #fff;
-  color: #444;
+  min-height: 44px;
+  border: 1px solid #bdd7e5;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #173b57;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .appointment-time-grid button:hover {
   transform: translateY(-2px);
-  border-color: #78baaa;
-  box-shadow: 0 7px 16px rgba(22, 138, 120, 0.12);
+  border-color: #0f9d91;
+  box-shadow: 0 7px 16px rgba(15, 157, 145, 0.18);
 }
 
 .appointment-time-grid button.selected {
-  border-color: #168a78;
-  background: linear-gradient(135deg, #eff8f5, #e2f3ed);
-  color: #0c766d;
+  border-color: #0f9d91;
+  background: linear-gradient(135deg, #e5f3fa, #d4f0eb);
+  color: #173b57;
   font-weight: 700;
-  box-shadow: 0 0 0 3px rgba(22, 138, 120, 0.10), 0 8px 18px rgba(22, 138, 120, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 157, 145, 0.14), 0 8px 18px rgba(15, 157, 145, 0.16);
   animation: appointment-slot-pop 0.25s ease;
 }
 
@@ -328,33 +356,33 @@
 
 .appointment-submit,
 .appointment-success button {
-  min-height: 46px;
+  min-height: 48px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #168a78, #0c766d);
+  background: linear-gradient(110deg, #173b57 0%, #0f9d91 100%);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 9px 20px rgba(12, 118, 109, 0.2);
+  box-shadow: 0 9px 22px rgba(23, 59, 87, 0.24);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .appointment-submit:not(:disabled):hover,
 .appointment-success > button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(12, 118, 109, 0.28);
-  filter: brightness(1.03);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(15, 157, 145, 0.3);
+  filter: brightness(1.06);
 }
 
 .appointment-submit:disabled {
-  background: linear-gradient(135deg, #c8dcd6, #adcbc2);
+  background: linear-gradient(135deg, #b9cbd4, #a5c1c5);
   box-shadow: none;
   cursor: not-allowed;
 }
 
 .appointment-status {
-  padding: 50px 0;
-  color: #666;
+  padding: 56px 0;
+  color: #526874;
 }
 
 .appointment-error {
@@ -363,10 +391,10 @@
 
 .appointment-success {
   padding: 25px;
-  border: 1px solid #b9decf;
+  border: 1px solid #b8ddd8;
   border-radius: 14px;
-  background: linear-gradient(145deg, #edf8f3, #f7fcfa);
-  color: #285d49;
+  background: linear-gradient(145deg, #e5f3fa, #f5f9fc);
+  color: #203746;
   animation: appointment-success-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -383,7 +411,7 @@
 
 .appointment-success h3 {
   margin-top: 0;
-  color: #22785a;
+  color: #173b57;
 }
 
 .appointment-success > button {
@@ -398,7 +426,7 @@
 
 .appointment-payment-confirmation > span,
 .payment-selection-heading > div > span {
-  color: #168474;
+  color: #0f8179;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -411,10 +439,10 @@
 .payment-selection {
   margin-top: 22px;
   padding: clamp(16px, 3vw, 24px);
-  border: 1px solid #d6e8e1;
+  border: 1px solid #c8dce8;
   border-radius: 16px;
   background: #fff;
-  color: #234541;
+  color: #203746;
 }
 
 .payment-selection-heading {
@@ -427,7 +455,7 @@
 
 .payment-selection-heading h3 {
   margin: 5px 0 0;
-  color: #173d3a;
+  color: #173b57;
   font-size: 19px;
 }
 
@@ -457,10 +485,10 @@
   justify-content: space-between;
   gap: 8px;
   padding: 14px;
-  border: 1px solid #dce7e4;
-  border-radius: 12px;
-  background: #fff;
-  color: #173d3a;
+  border: 1px solid #bdd7e5;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #173b57;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
@@ -468,13 +496,14 @@
 
 .payment-method-card:hover {
   transform: translateY(-2px);
-  border-color: #7eb9aa;
+  border-color: #0f9d91;
+  box-shadow: 0 8px 17px rgba(23, 59, 87, 0.11);
 }
 
 .payment-method-card.selected {
-  border: 2px solid #168a78;
-  background: #f5fbf8;
-  box-shadow: 0 0 0 3px rgba(22, 138, 120, 0.08);
+  border: 2px solid #0f9d91;
+  background: #e5f3fa;
+  box-shadow: 0 0 0 3px rgba(15, 157, 145, 0.14);
 }
 
 .payment-method-card > img,
@@ -498,15 +527,15 @@
   width: 20px;
   height: 20px;
   place-items: center;
-  border: 1px solid #b8cbc5;
+  border: 1px solid #a9c5d2;
   border-radius: 50%;
   color: #fff;
   font-size: 12px;
 }
 
 .payment-method-card.selected .payment-method-radio {
-  border-color: #168a78;
-  background: #168a78;
+  border-color: #0f9d91;
+  background: #0f9d91;
 }
 
 .payment-card-logos {
@@ -545,17 +574,27 @@
   align-items: center;
   gap: 7px;
   padding: 7px 10px;
-  border: 1px solid #dce7e4;
+  border: 1px solid #bdd7e5;
   border-radius: 8px;
   background: #fff;
-  color: #385752;
+  color: #173b57;
   cursor: pointer;
   font-size: 12px;
 }
 
 .payment-card-brand label.selected {
-  border-color: #168a78;
-  background: #f0f8f5;
+  border-color: #0f9d91;
+  background: #e5f3fa;
+}
+
+.payment-method-card:focus-visible,
+.payment-card-brand input:focus-visible,
+.payment-card-brand label:focus-within,
+.appointment-time-grid button:focus-visible,
+.appointment-submit:focus-visible,
+.appointment-success button:focus-visible {
+  outline: 3px solid rgba(15, 157, 145, 0.32);
+  outline-offset: 3px;
 }
 
 .payment-card-brand img {
@@ -570,41 +609,41 @@
   margin-top: 18px;
   padding: 15px;
   border-radius: 10px;
-  background: #f3f9f6;
+  background: #e5f3fa;
 }
 
 .payment-summary > div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #5d746e;
+  color: #526b79;
   font-size: 13px;
 }
 
 .payment-summary strong {
-  color: #244b45;
+  color: #203746;
 }
 
 .payment-summary .payment-discount-line strong {
-  color: #16815c;
+  color: #0f8179;
 }
 
 .payment-summary .payment-total {
   padding-top: 10px;
-  border-top: 1px solid #dcebe5;
-  color: #173d3a;
+  border-top: 1px solid #c8dce8;
+  color: #173b57;
   font-size: 15px;
   font-weight: 800;
 }
 
 .payment-summary .payment-total strong {
-  color: #0c766d;
+  color: #0f9d91;
   font-size: 19px;
 }
 
 .payment-security-note {
   margin: 14px 0;
-  color: #6b817b;
+  color: #526b79;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -619,20 +658,24 @@
   width: 100%;
 }
 
-.appointment-view-bookings {
+.appointment-success > .appointment-view-bookings {
   min-height: 42px;
-  border: 1px solid #95c9b8;
-  background: #fff;
-  color: #0c766d;
+  border: 1px solid #0f9d91;
+  background: #ffffff;
+  color: #173b57;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.appointment-view-bookings:hover {
-  background: #f1faf6;
+.appointment-success > .appointment-view-bookings:hover {
+  transform: translateY(-2px);
+  background: #e5f3fa;
+  box-shadow: 0 6px 14px rgba(15, 157, 145, 0.16);
 }
 
 @media (max-width: 850px) {
   .appointment-layout {
     grid-template-columns: 1fr;
+    max-width: 680px;
   }
 
   .appointment-doctor-image {
@@ -641,12 +684,33 @@
 }
 
 @media (max-width: 500px) {
-  .appointment-booking-card {
+  .appointment-page {
+    padding: 24px 0 48px;
+  }
+
+  .appointment-layout {
+    gap: 18px;
+  }
+
+  .appointment-doctor-info {
     padding: 20px;
   }
 
+  .appointment-booking-card {
+    padding: 22px 18px;
+  }
+
+  .appointment-booking-card h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+
   .appointment-time-grid {
-    grid-template-columns: repeat(2, minmax(80px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .payment-selection {
+    padding: 16px;
   }
 
   .payment-method-grid {
@@ -676,6 +740,7 @@
   }
 
   .appointment-doctor-card *,
+  .appointment-booking-card *,
   .appointment-submit,
   .appointment-success button {
     transition: none;
