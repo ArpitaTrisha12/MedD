@@ -12,6 +12,7 @@ import healthReportRoutes from './routes/healthReportRoutes.js'
 import accountRoutes from './routes/accountRoutes.js'
 import auditLogRoutes from './routes/auditLogRoutes.js'
 import paymentRoutes from './routes/paymentRoutes.js'
+import doctorNoticeRoutes from './routes/doctorNoticeRoutes.js'
 
 const app = express()
 
@@ -43,6 +44,7 @@ app.use(cookieParser())
 app.use('/api/auth', authRoutes)
 app.use('/api/health', healthRoutes)
 app.use('/api/doctors', doctorRoutes)
+app.use('/api/doctor-notices', doctorNoticeRoutes)
 app.use('/api/appointments', appointmentRoutes)
 app.use('/api/dashboard', dashboardRoutes)
 app.use('/api/reviews', reviewRoutes)

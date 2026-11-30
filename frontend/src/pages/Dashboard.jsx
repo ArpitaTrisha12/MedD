@@ -24,6 +24,8 @@ import {
   updateDoctorAccount,
 } from '../services/accountApi'
 import { formatTime12Hour } from '../utils/formatTime'
+import DoctorNoticeManagement from '../components/DoctorNoticeManagement'
+import AdminPaymentMonitoring from '../components/AdminPaymentMonitoring'
 import './Dashboard.css'
 
 const WEEK_DAYS = [
@@ -136,11 +138,14 @@ const Dashboard = () => {
 
   const saveDoctorSchedule = async () => {
     try {
-      const saved = await updateDoctor(selectedDoctor._id, {
+      const updates = {
         visitingDays: selectedDoctor.visitingDays,
         visitingHours: selectedDoctor.visitingHours,
-        temporaryUnavailability: selectedDoctor.temporaryUnavailability,
-      })
+      }
+      if (user.role === 'Admin') {
+        updates.temporaryUnavailability = selectedDoctor.temporaryUnavailability
+      }
+      const saved = await updateDoctor(selectedDoctor._id, updates)
       setSelectedDoctor(saved)
       setNotice('Doctor availability updated.')
     } catch (requestError) {
@@ -337,11 +342,15 @@ const Dashboard = () => {
                 <span className={`appointment-status status-${appointment.status.toLowerCase()}`}>
                   {appointment.status}
                 </span>
-                {dashboard.role === 'Doctor' && appointment.status === 'Pending' && (
-                  <button type="button" onClick={() => confirmPendingAppointment(appointment._id)}>
-                    Confirm
-                  </button>
-                )}
+                {dashboard.role === 'Doctor' &&
+                  appointment.status === 'Pending' &&
+                  (appointment.paymentStatus === 'Paid' ? (
+                    <button type="button" onClick={() => confirmPendingAppointment(appointment._id)}>
+                      Confirm
+                    </button>
+                  ) : (
+                    <span className="appointment-payment-pending">Awaiting demo payment</span>
+                  ))}
               </div>
             ))
           )}
@@ -483,6 +492,21 @@ const Dashboard = () => {
           {selectedDoctor && (
             <div className="availability-editor">
               <h3>{selectedDoctor.name}</h3>
+              {dashboard.role === 'Doctor' && selectedDoctor.notice && (
+                <div
+                  className={`doctor-profile-notice ${selectedDoctor.notice.published ? 'published' : 'unpublished'}`}
+                  role="status"
+                >
+                  <strong>{selectedDoctor.notice.title}</strong>
+                  <p>{selectedDoctor.notice.reason}</p>
+                  <span>Expected return date: {selectedDoctor.notice.returnDate}</span>
+                  <small>
+                    {selectedDoctor.notice.published
+                      ? 'This notice is visible to patients.'
+                      : 'This notice is not currently visible to patients.'}
+                  </small>
+                </div>
+              )}
               <div className="day-card-grid" role="group" aria-label="Weekly visiting days">
                 {WEEK_DAYS.map(({ day, name }) => (
                   <button
@@ -496,12 +520,16 @@ const Dashboard = () => {
                   </button>
                 ))}
               </div>
-              <label>Temporary unavailable start
-                <input type="date" value={selectedDoctor.temporaryUnavailability?.startDate || ''} onChange={(event) => setSelectedDoctor((current) => ({ ...current, temporaryUnavailability: { ...current.temporaryUnavailability, startDate: event.target.value } }))} />
-              </label>
-              <label>Temporary unavailable end
-                <input type="date" value={selectedDoctor.temporaryUnavailability?.endDate || ''} onChange={(event) => setSelectedDoctor((current) => ({ ...current, temporaryUnavailability: { ...current.temporaryUnavailability, endDate: event.target.value } }))} />
-              </label>
+              {dashboard.role === 'Admin' && (
+                <>
+                  <label>Temporary unavailable start
+                    <input type="date" value={selectedDoctor.temporaryUnavailability?.startDate || ''} onChange={(event) => setSelectedDoctor((current) => ({ ...current, temporaryUnavailability: { ...current.temporaryUnavailability, startDate: event.target.value } }))} />
+                  </label>
+                  <label>Temporary unavailable end
+                    <input type="date" value={selectedDoctor.temporaryUnavailability?.endDate || ''} onChange={(event) => setSelectedDoctor((current) => ({ ...current, temporaryUnavailability: { ...current.temporaryUnavailability, endDate: event.target.value } }))} />
+                  </label>
+                </>
+              )}
               <button type="button" onClick={saveDoctorSchedule}>Save Availability</button>
             </div>
           )}
@@ -510,6 +538,9 @@ const Dashboard = () => {
 
       {dashboard.role === 'Admin' && (
         <>
+          <AdminPaymentMonitoring />
+          <DoctorNoticeManagement doctors={doctors} />
+
           <section className="dashboard-section">
             <h2>Doctor Login Accounts</h2>
             <form className="add-doctor-account-form" onSubmit={addDoctorAccount}>

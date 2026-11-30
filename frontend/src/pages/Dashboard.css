@@ -160,6 +160,17 @@
   overflow-wrap: anywhere;
 }
 
+.dashboard-appointment-row > .appointment-payment-pending {
+  width: fit-content;
+  padding: 6px 9px;
+  border: 1px solid #b9dbe6;
+  border-radius: 999px;
+  background: #e5f3fa;
+  color: #355769;
+  font-size: 11px;
+  font-weight: 700;
+}
+
 .appointment-status {
   display: inline-flex;
   width: fit-content;
@@ -193,6 +204,44 @@
   display: grid;
   gap: 14px;
   margin-top: 16px;
+}
+
+.doctor-profile-notice {
+  display: grid;
+  gap: 7px;
+  padding: 14px 16px;
+  border: 1px solid #efb098;
+  border-left: 5px solid #d9593d;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff0e9, #fffaf6);
+  color: #71341f;
+  font-size: 13px;
+}
+
+.doctor-profile-notice p {
+  margin: 0;
+  color: #733f30;
+}
+
+.doctor-profile-notice span {
+  color: #a83e24;
+  font-weight: 700;
+}
+
+.doctor-profile-notice small {
+  color: #6b7780;
+}
+
+.doctor-profile-notice.unpublished {
+  border-color: #bdd7e5;
+  border-left-color: #173b57;
+  background: #e5f3fa;
+  color: #173b57;
+}
+
+.doctor-profile-notice.unpublished p,
+.doctor-profile-notice.unpublished span {
+  color: #203746;
 }
 
 .day-card-grid {

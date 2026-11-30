@@ -1,0 +1,194 @@
+.doctor-notice-management-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.doctor-notice-management-heading h2 {
+  margin-bottom: 6px;
+}
+
+.doctor-notice-management-heading p {
+  color: #647a8b;
+  font-size: 14px;
+}
+
+.doctor-notice-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #d5e5ee;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5f9fc, #e5f3fa);
+}
+
+.doctor-notice-form label {
+  display: grid;
+  gap: 7px;
+  color: #173b57;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.doctor-notice-form input,
+.doctor-notice-form select,
+.doctor-notice-form textarea {
+  width: 100%;
+}
+
+.doctor-notice-form input:focus,
+.doctor-notice-form select:focus,
+.doctor-notice-form textarea:focus {
+  border-color: #0f9d91;
+  box-shadow: 0 0 0 3px rgba(15, 157, 145, 0.14);
+}
+
+.doctor-notice-reason-field {
+  grid-column: 1 / -1;
+}
+
+.doctor-notice-form-actions,
+.doctor-notice-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.doctor-notice-form-actions {
+  align-self: end;
+}
+
+.doctor-notice-management .doctor-notice-form-actions button,
+.doctor-notice-management .doctor-notice-row-actions button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid #0f9d91;
+  border-radius: 9px;
+  background: #0f9d91;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.doctor-notice-management .doctor-notice-form-actions button:hover:not(:disabled),
+.doctor-notice-management .doctor-notice-row-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(23, 59, 87, 0.16);
+}
+
+.doctor-notice-management .doctor-notice-form-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.doctor-notice-management .doctor-notice-row-actions .secondary,
+.doctor-notice-management .doctor-notice-form-actions .secondary {
+  border-color: #bdd7e5;
+  background: #fff;
+  color: #173b57;
+}
+
+.doctor-notice-management .doctor-notice-row-actions .danger {
+  border-color: #d9593d;
+  background: #d9593d;
+  color: #fff;
+}
+
+.doctor-notice-feedback {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.doctor-notice-feedback.error {
+  border: 1px solid #e9a18b;
+  background: #fff2ed;
+  color: #8c341f;
+}
+
+.doctor-notice-feedback.success {
+  border: 1px solid #a9d8d3;
+  background: #eaf8f5;
+  color: #176f69;
+}
+
+.doctor-notice-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.doctor-notice-list > p {
+  color: #647a8b;
+  font-size: 14px;
+}
+
+.doctor-notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px;
+  border: 1px solid #d9e7ed;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.doctor-notice-row-details {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #526b79;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-notice-row-details > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #173b57;
+}
+
+.doctor-notice-status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.doctor-notice-status.published {
+  background: #fff0e9;
+  color: #a74125;
+}
+
+.doctor-notice-status.draft {
+  background: #e5f3fa;
+  color: #173b57;
+}
+
+.doctor-notice-row-actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .doctor-notice-form {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-notice-reason-field {
+    grid-column: auto;
+  }
+
+  .doctor-notice-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

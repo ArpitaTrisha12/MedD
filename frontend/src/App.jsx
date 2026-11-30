@@ -14,6 +14,7 @@ import ProfileSetup from './pages/ProfileSetup'
 import Dashboard from './pages/Dashboard'
 import AuditHistory from './pages/AuditHistory'
 import PaymentResult from './pages/PaymentResult'
+import DemoCheckout from './pages/DemoCheckout'
 
 const ProtectedRoute = ({ children, roles }) => {
   const location = useLocation()
@@ -150,6 +151,15 @@ const App = () => {
           element={
             <ProtectedRoute roles={['Patient']}>
               <PaymentResult />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/payment/demo"
+          element={
+            <ProtectedRoute roles={['Patient']}>
+              <DemoCheckout />
             </ProtectedRoute>
           }
         />

@@ -1,4 +1,5 @@
 import Doctor from '../models/Doctor.js'
+import DoctorNotice from '../models/DoctorNotice.js'
 import { recordAudit } from '../services/auditLogService.js'
 
 export const getFeaturedDoctors = async (_req, res, next) => {
@@ -40,7 +41,18 @@ export const getDoctorById = async (req, res, next) => {
       return res.status(404).json({ message: 'Doctor not found.' })
     }
 
-    res.json(doctor)
+    const noticeFilter = { doctorId: doctor._id }
+    const isOwnDoctorProfile =
+      req.accountRole === 'Doctor' && req.user.doctorId === doctor._id
+    if (req.accountRole !== 'Admin' && !isOwnDoctorProfile) {
+      noticeFilter.published = true
+    }
+
+    const notice = await DoctorNotice.findOne(noticeFilter)
+      .select('title reason returnDate published')
+      .lean()
+
+    res.json({ ...doctor, notice })
   } catch (error) {
     next(error)
   }
@@ -111,6 +123,15 @@ export const createDoctor = async (req, res, next) => {
 
 export const updateDoctor = async (req, res, next) => {
   try {
+    if (
+      req.accountRole === 'Doctor' &&
+      Object.prototype.hasOwnProperty.call(req.body ?? {}, 'temporaryUnavailability')
+    ) {
+      return res.status(403).json({
+        message: 'Only an Admin can manage doctor unavailability notices.',
+      })
+    }
+
     if (
       req.accountRole === 'Doctor' &&
       req.user.doctorId !== req.params.id

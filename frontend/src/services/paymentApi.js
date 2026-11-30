@@ -18,6 +18,14 @@ export const initiatePayment = async ({ appointmentId, method, cardBrand }) => {
   return data
 }
 
+export const completeDemoPayment = async (paymentId, outcome) => {
+  const { data } = await paymentClient.post(
+    `/api/payments/${encodeURIComponent(paymentId)}/demo-result`,
+    { outcome },
+  )
+  return data
+}
+
 export const fetchMyPayments = async (signal) => {
   const { data } = await paymentClient.get('/api/payments/mine', { signal })
   return data
@@ -31,9 +39,7 @@ export const fetchPayment = async (paymentId, signal) => {
   return data
 }
 
-export const resolvePayment = async (paymentId) => {
-  const { data } = await paymentClient.post(
-    `/api/payments/${encodeURIComponent(paymentId)}/resolve`,
-  )
+export const fetchAdminPayments = async (signal) => {
+  const { data } = await paymentClient.get('/api/payments/admin', { signal })
   return data
 }

@@ -2,6 +2,7 @@ import Appointment from '../models/Appointment.js'
 import Doctor from '../models/Doctor.js'
 import Patient from '../models/Patient.js'
 import Admin from '../models/Admin.js'
+import Payment from '../models/Payment.js'
 
 const isUpcoming = (appointment) =>
   appointment.status !== 'Cancelled' &&
@@ -34,6 +35,16 @@ export const getDashboard = async (req, res, next) => {
           .sort({ appointmentDate: 1, appointmentTime: 1 })
           .lean()
         : []
+      const recentAppointments = appointments.slice(-5).reverse()
+      const paidPayments = recentAppointments.length
+        ? await Payment.find({
+          appointment: { $in: recentAppointments.map((item) => item._id) },
+          status: 'Paid',
+        }).select('appointment').lean()
+        : []
+      const paidAppointmentIds = new Set(
+        paidPayments.map((item) => String(item.appointment)),
+      )
       const today = new Date().toISOString().slice(0, 10)
 
       return res.json({
@@ -46,7 +57,10 @@ export const getDashboard = async (req, res, next) => {
           pendingAppointments: appointments.filter((item) => item.status === 'Pending').length,
         },
         doctorId: req.user.doctorId || null,
-        recentAppointments: appointments.slice(-5).reverse(),
+        recentAppointments: recentAppointments.map((item) => ({
+          ...item,
+          paymentStatus: paidAppointmentIds.has(String(item._id)) ? 'Paid' : 'Unpaid',
+        })),
       })
     }
 

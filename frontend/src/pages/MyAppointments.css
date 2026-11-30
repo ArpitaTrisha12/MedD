@@ -124,10 +124,10 @@
 .payment-history {
   margin: 0 0 30px;
   padding: 22px;
-  border: 1px solid #d5e9e3;
+  border: 1px solid #c8dce8;
   border-radius: 16px;
-  background: linear-gradient(145deg, #fff, #f5fbf8);
-  box-shadow: 0 10px 28px rgba(13, 74, 67, 0.06);
+  background: linear-gradient(145deg, #fff, #f5f9fc);
+  box-shadow: 0 10px 28px rgba(23, 59, 87, 0.07);
 }
 
 .payment-history-heading {
@@ -138,7 +138,7 @@
 }
 
 .payment-history-heading span {
-  color: #168474;
+  color: #0f8179;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -146,13 +146,13 @@
 
 .payment-history-heading h2 {
   margin: 5px 0 0;
-  color: #173d3a;
+  color: #173b57;
   font-size: 20px;
 }
 
 .payment-history-message {
-  margin: 0;
-  color: #6b817b;
+  margin: 0 0 10px;
+  color: #59717e;
   font-size: 13px;
 }
 
@@ -171,7 +171,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px;
-  border: 1px solid #e1eee9;
+  border: 1px solid #dce8ee;
   border-radius: 11px;
   background: #fff;
 }
@@ -184,18 +184,29 @@
 }
 
 .payment-history-item strong {
-  color: #244b45;
+  color: #203746;
   font-size: 13px;
 }
 
 .payment-history-item span {
-  color: #788a85;
+  color: #6a808b;
   font-size: 11px;
   overflow-wrap: anywhere;
 }
 
 .payment-history-reference strong {
-  color: #0c766d;
+  color: #0f8179;
+}
+
+.payment-history-item .payment-history-demo-badge {
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #d4f0eb;
+  color: #0f7069;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
 .payment-status-badge {
@@ -231,11 +242,16 @@
   padding: 8px 11px;
   border: 0;
   border-radius: 7px;
-  background: #0c766d;
+  background: linear-gradient(110deg, #173b57, #0f9d91);
   color: #fff;
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
+}
+
+.payment-history-actions button:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 5px 12px rgba(15, 157, 145, 0.18);
 }
 
 .payment-history-actions button:disabled,

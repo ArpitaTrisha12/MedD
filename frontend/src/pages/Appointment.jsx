@@ -56,6 +56,7 @@ const Appointment = () => {
     () => formatDateInput(addDays(new Date(), 7)),
     [],
   )
+  const doctorNotice = doctor?.notice?.published ? doctor.notice : null
 
   useEffect(() => {
     const controller = new AbortController()
@@ -139,13 +140,6 @@ const Appointment = () => {
 
   const startPayment = async () => {
     setPaymentError('')
-    if (selectedMethod === 'nagad') {
-      setPaymentError(
-        'Nagad checkout is not available until its official merchant integration is configured.',
-      )
-      return
-    }
-
     setStartingPayment(true)
     try {
       const checkout = await initiatePayment({
@@ -157,7 +151,7 @@ const Appointment = () => {
     } catch (error) {
       setPaymentError(
         error.response?.data?.message ||
-        'Unable to start secure checkout. Your appointment remains booked.',
+        'Unable to start demo checkout. Your appointment remains pending.',
       )
     } finally {
       setStartingPayment(false)
@@ -174,7 +168,7 @@ const Appointment = () => {
 
   return (
     <div className="appointment-page">
-      <div className="appointment-layout">
+      <div className={`appointment-layout ${doctorNotice ? 'has-published-notice' : ''}`}>
         <section className="appointment-doctor-card">
           <div className="appointment-doctor-image">
             <img
@@ -214,6 +208,31 @@ const Appointment = () => {
           </div>
         </section>
 
+        {doctorNotice && (
+          <aside className="doctor-unavailability-notice" aria-labelledby="doctor-notice-title">
+            <div className="doctor-unavailability-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m10.29 3.86-8.47 14.14A2 2 0 0 0 3.53 21h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+            </div>
+            <p className="doctor-unavailability-label">IMPORTANT NOTICE</p>
+            <h2 id="doctor-notice-title">{doctorNotice.title}</h2>
+            <p className="doctor-unavailability-reason">{doctorNotice.reason}</p>
+            <p className="doctor-unavailability-return">
+              Expected return date <strong>{doctorNotice.returnDate}</strong>
+            </p>
+          </aside>
+        )}
+
         <section className="appointment-booking-card">
           <div className="appointment-booking-heading">
             <span>ONLINE BOOKING</span>
@@ -223,18 +242,18 @@ const Appointment = () => {
           {success ? (
             <div className="appointment-success" role="status">
               <div className="appointment-payment-confirmation">
-                <span>BOOKING CONFIRMED</span>
-                <h3>Appointment booked</h3>
+                <span>APPOINTMENT RESERVED</span>
+                <h3>Payment is required to confirm your appointment</h3>
                 <p>{success.appointmentDate} at {formatTime12Hour(success.appointmentTime)}</p>
               </div>
 
               <section className="payment-selection" aria-labelledby="payment-selection-title">
                 <div className="payment-selection-heading">
                   <div>
-                    <span>SECURE CHECKOUT</span>
-                    <h3 id="payment-selection-title">Choose a payment method</h3>
+                    <span>DEMO MODE — NO REAL CHARGE</span>
+                    <h3 id="payment-selection-title">Choose a demo payment method</h3>
                   </div>
-                  <span className="payment-pending-pill">Payment not started</span>
+                  <span className="payment-pending-pill">Awaiting demo payment</span>
                 </div>
 
                 <div className="payment-method-grid">
@@ -258,12 +277,10 @@ const Appointment = () => {
                         </div>
                       )}
                       <span className="payment-method-name">{method.name}</span>
+                      <span className="payment-method-demo-badge">DEMO MODE</span>
                       <span className="payment-method-radio" aria-hidden="true">
                         {selectedMethod === method.id ? '✓' : ''}
                       </span>
-                      {method.id === 'nagad' && (
-                        <span className="payment-method-note">Setup pending</span>
-                      )}
                     </button>
                   ))}
                 </div>
@@ -306,16 +323,16 @@ const Appointment = () => {
                   <p className="payment-init-error" role="alert">{paymentError}</p>
                 )}
                 <p className="payment-security-note">
-                  Card details are entered only on the payment provider’s secure checkout.
-                  MedD does not store card numbers or CVV.
+                  This is an academic demo. No payment gateway is contacted and no real money
+                  is charged. Do not enter real payment credentials.
                 </p>
                 <button
                   type="button"
                   className="appointment-submit payment-continue"
                   onClick={startPayment}
-                  disabled={startingPayment || selectedMethod === 'nagad'}
+                  disabled={startingPayment}
                 >
-                  {startingPayment ? 'Connecting to provider...' : 'Continue to secure payment'}
+                  {startingPayment ? 'Preparing demo checkout...' : 'Continue to demo checkout'}
                 </button>
               </section>
 
@@ -326,6 +343,13 @@ const Appointment = () => {
               >
                 View My Appointments
               </button>
+            </div>
+          ) : doctorNotice ? (
+            <div className="appointment-booking-unavailable" role="status">
+              <span>BOOKING UNAVAILABLE</span>
+              <h3>Appointments are temporarily unavailable</h3>
+              <p>{doctorNotice.title}: {doctorNotice.reason}</p>
+              <strong>Expected return date: {doctorNotice.returnDate}</strong>
             </div>
           ) : (
             <form onSubmit={submitBooking}>
@@ -383,7 +407,7 @@ const Appointment = () => {
                 className="appointment-submit"
                 disabled={submitting || !date || !time}
               >
-                {submitting ? 'Booking...' : 'Confirm Appointment'}
+                {submitting ? 'Reserving...' : 'Reserve Appointment'}
               </button>
             </form>
           )}

@@ -16,6 +16,13 @@
   margin: 0 auto;
 }
 
+.appointment-layout.has-published-notice {
+  grid-template-columns:
+    minmax(260px, 1fr)
+    minmax(220px, 0.9fr)
+    minmax(320px, 1.8fr);
+}
+
 .appointment-doctor-card,
 .appointment-booking-card {
   border: 1px solid #c8dce8;
@@ -227,6 +234,107 @@
 .appointment-fee strong {
   color: #0f9d91;
   font-size: 22px;
+}
+
+.doctor-unavailability-notice {
+  align-self: start;
+  padding: 24px;
+  border: 1px solid #efb098;
+  border-left: 6px solid #d9593d;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff0e9 0%, #fffaf6 100%);
+  color: #71341f;
+  box-shadow: 0 14px 30px rgba(133, 57, 34, 0.12);
+}
+
+.doctor-unavailability-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  place-items: center;
+  border-radius: 13px;
+  background: #ffe0d2;
+  color: #d3482d;
+}
+
+.doctor-unavailability-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.doctor-unavailability-label {
+  margin: 0 0 8px;
+  color: #b43e26;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.doctor-unavailability-notice h2 {
+  margin: 0 0 14px;
+  color: #71341f;
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.doctor-unavailability-reason {
+  margin: 0 0 17px;
+  color: #733f30;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.doctor-unavailability-return {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #f1c4b1;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #773923;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.doctor-unavailability-return strong {
+  display: block;
+  margin-top: 3px;
+  color: #a83e24;
+  font-size: 15px;
+}
+
+.appointment-booking-unavailable {
+  padding: 18px;
+  border: 1px solid #efb098;
+  border-radius: 13px;
+  background: #fff3ee;
+  color: #71341f;
+}
+
+.appointment-booking-unavailable > span {
+  color: #b43e26;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.appointment-booking-unavailable h3 {
+  margin: 8px 0;
+  color: #71341f;
+  font-size: 17px;
+}
+
+.appointment-booking-unavailable p {
+  margin: 0 0 10px;
+  color: #733f30;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.appointment-booking-unavailable strong {
+  color: #a83e24;
+  font-size: 13px;
 }
 
 .appointment-discount {
@@ -519,6 +627,19 @@
   font-weight: 800;
 }
 
+.payment-method-demo-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 7px;
+  border: 1px solid #b9dbe6;
+  border-radius: 999px;
+  background: #e5f3fa;
+  color: #176f69;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
 .payment-method-radio {
   position: absolute;
   top: 10px;
@@ -547,11 +668,6 @@
 .payment-card-logos img {
   width: 38px;
   height: 38px;
-}
-
-.payment-method-note {
-  color: #94701f;
-  font-size: 11px;
 }
 
 .payment-card-brand {
@@ -643,9 +759,13 @@
 
 .payment-security-note {
   margin: 14px 0;
-  color: #526b79;
-  font-size: 11px;
-  line-height: 1.5;
+  padding: 11px 12px;
+  border-left: 3px solid #0f9d91;
+  border-radius: 0 8px 8px 0;
+  background: #e5f3fa;
+  color: #355769;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .payment-init-error {
@@ -680,6 +800,13 @@
 
   .appointment-doctor-image {
     height: 300px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .appointment-layout.has-published-notice {
+    grid-template-columns: 1fr;
+    max-width: 680px;
   }
 }
 

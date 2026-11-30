@@ -1,9 +1,25 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { fetchPayment, initiatePayment, resolvePayment } from '../services/paymentApi'
+import { fetchPayment, initiatePayment } from '../services/paymentApi'
 import './PaymentResult.css'
 
 const statusClass = (status) => status.toLowerCase()
+
+const getResultMessage = (payment) => {
+  if (payment.provider !== 'demo') {
+    return 'This is a historical payment record. Demo mode does not contact external payment providers.'
+  }
+  if (payment.status === 'Paid') {
+    return 'The demo payment succeeded and the appointment is confirmed. No real money was charged.'
+  }
+  if (payment.status === 'Failed') {
+    return 'The demo payment was simulated as failed. The appointment remains unconfirmed and no payment was made.'
+  }
+  if (payment.status === 'Cancelled') {
+    return 'This demo payment was cancelled. No real money was charged.'
+  }
+  return 'Choose a simulated outcome to complete this demo payment. No real money will be charged.'
+}
 
 const PaymentResult = () => {
   const [searchParams] = useSearchParams()
@@ -34,7 +50,7 @@ const PaymentResult = () => {
             payment: null,
             loading: false,
             error: requestError.response?.data?.message ||
-              'Unable to verify this payment status.',
+              'Unable to load this payment record.',
           })
         }
       })
@@ -49,35 +65,19 @@ const PaymentResult = () => {
       error: 'Payment reference is missing.',
     }
     : result.paymentId === paymentId
-    ? result
-    : {
-      payment: null,
-      loading: Boolean(paymentId),
-      error: paymentId ? '' : 'Payment reference is missing.',
-    }
-
-  const handleCheckStatus = async () => {
-    setActionError('')
-    setActionLoading(true)
-    try {
-      const updated = await resolvePayment(paymentId)
-      setResult((current) => ({
-        ...current,
-        payment: current.payment ? { ...current.payment, status: updated.status } : null,
-      }))
-    } catch (requestError) {
-      setActionError(requestError.response?.data?.message || 'Unable to verify payment status.')
-    } finally {
-      setActionLoading(false)
-    }
-  }
+      ? result
+      : {
+        payment: null,
+        loading: Boolean(paymentId),
+        error: '',
+      }
 
   const handleRetry = async () => {
     const payment = currentResult.payment
-    if (!payment || payment.method === 'nagad') {
-      setActionError('Nagad checkout is unavailable until its official integration is configured.')
+    if (!payment || payment.provider !== 'demo') {
       return
     }
+
     setActionError('')
     setActionLoading(true)
     try {
@@ -91,64 +91,57 @@ const PaymentResult = () => {
       })
       window.location.assign(checkout.checkoutUrl)
     } catch (requestError) {
-      setActionError(requestError.response?.data?.message || 'Unable to retry payment.')
+      setActionError(requestError.response?.data?.message || 'Unable to retry demo checkout.')
       setActionLoading(false)
     }
   }
 
+  const payment = currentResult.payment
+
   return (
     <main className="payment-result-page">
       <section className="payment-result-card">
-        <span className="payment-result-eyebrow">PAYMENT UPDATE</span>
+        <span className="payment-result-eyebrow">DEMO PAYMENT UPDATE</span>
         <h1>Appointment payment</h1>
 
-        {currentResult.loading && <p role="status">Checking verified payment status...</p>}
+        {currentResult.loading && <p role="status">Loading payment record...</p>}
         {currentResult.error && (
           <p className="payment-result-error" role="alert">{currentResult.error}</p>
         )}
 
-        {currentResult.payment && (
+        {payment && (
           <>
-            <p className={`payment-result-status ${statusClass(currentResult.payment.status)}`}>
-              {currentResult.payment.status}
+            <p className={`payment-result-status ${statusClass(payment.status)}`}>
+              {payment.status}
             </p>
-            <p>
-              {currentResult.payment.status === 'Paid'
-                ? 'Your payment has been verified by the payment provider.'
-                : currentResult.payment.status === 'Failed'
-                  ? 'The provider confirmed that this attempt failed. You can safely retry the payment.'
-                  : currentResult.payment.status === 'Cancelled'
-                    ? 'The provider confirmed that this attempt was cancelled. You can safely retry the payment.'
-                    : 'The provider has not confirmed this payment yet. Check its status again shortly.'}
-            </p>
+            <p>{getResultMessage(payment)}</p>
             <dl>
-              <div><dt>Amount</dt><dd>৳{currentResult.payment.amount} {currentResult.payment.currency}</dd></div>
+              <div><dt>Amount</dt><dd>৳{payment.amount} {payment.currency}</dd></div>
+              <div><dt>Payment method</dt><dd>{payment.method}</dd></div>
               <div>
-                <dt>Transaction reference</dt>
-                <dd>{currentResult.payment.merchantTransactionId}</dd>
+                <dt>{payment.provider === 'demo' ? 'Demo transaction ID' : 'Transaction reference'}</dt>
+                <dd>{payment.merchantTransactionId}</dd>
               </div>
             </dl>
-            {currentResult.payment.status === 'Pending' && (
-              <button
-                type="button"
+            {payment.provider === 'demo' && payment.status === 'Pending' && (
+              <Link
                 className="payment-result-action"
-                disabled={actionLoading}
-                onClick={handleCheckStatus}
+                to={`/payment/demo?paymentId=${encodeURIComponent(payment._id)}`}
               >
-                {actionLoading ? 'Checking...' : 'Check status'}
-              </button>
+                Continue demo checkout
+              </Link>
             )}
-            {(currentResult.payment.status === 'Failed' ||
-              currentResult.payment.status === 'Cancelled') && (
-              <button
-                type="button"
-                className="payment-result-action"
-                disabled={actionLoading}
-                onClick={handleRetry}
-              >
-                {actionLoading ? 'Starting checkout...' : 'Retry payment'}
-              </button>
-            )}
+            {payment.provider === 'demo' &&
+              (payment.status === 'Failed' || payment.status === 'Cancelled') && (
+                <button
+                  type="button"
+                  className="payment-result-action"
+                  disabled={actionLoading}
+                  onClick={handleRetry}
+                >
+                  {actionLoading ? 'Preparing demo checkout...' : 'Retry demo checkout'}
+                </button>
+              )}
           </>
         )}
 

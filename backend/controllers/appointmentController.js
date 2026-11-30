@@ -1,5 +1,7 @@
 import Appointment from '../models/Appointment.js'
 import Doctor from '../models/Doctor.js'
+import DoctorNotice from '../models/DoctorNotice.js'
+import Payment from '../models/Payment.js'
 import { recordAudit } from '../services/auditLogService.js'
 
 export const APPOINTMENT_TIMES = [
@@ -160,7 +162,22 @@ export const getAvailability = async (req, res, next) => {
       })
     }
 
-    const unavailable = inTemporaryUnavailability(doctor, formatDate(parsedDate))
+    const notice = await DoctorNotice.findOne({
+      doctorId,
+    }).select('title reason returnDate published').lean()
+    if (notice?.published) {
+      return res.json({
+        availableTimes: [],
+        unavailable: true,
+        noticeTitle: notice.title,
+        reason: notice.reason,
+        returnDate: notice.returnDate,
+      })
+    }
+
+    const unavailable = notice
+      ? null
+      : inTemporaryUnavailability(doctor, formatDate(parsedDate))
     const visitingDay = parsedDate.getUTCDay()
     const visitingTimes = getVisitingTimesForDay(doctor, visitingDay)
     if (visitingTimes.length === 0 || unavailable) {
@@ -205,19 +222,33 @@ export const createAppointment = async (req, res, next) => {
       return res.status(404).json({ message: 'Doctor not found.' })
     }
 
-    const validTimes = getVisitingTimesForDay(doctor, parsedDate.getUTCDay())
-    if (!validTimes.includes(time)) {
-      return res.status(400).json({ message: 'Select a valid appointment time.' })
-    }
-
     if (formatDate(parsedDate) < earliestBookingDate()) {
       return res.status(400).json({
         message: 'Appointments must be booked at least 7 days ahead.',
       })
     }
 
+    const notice = await DoctorNotice.findOne({
+      doctorId,
+    }).select('title reason returnDate published').lean()
+    if (notice?.published) {
+      return res.status(409).json({
+        message: 'This doctor is unavailable while an unavailability notice is published.',
+        noticeTitle: notice.title,
+        reason: notice.reason,
+        returnDate: notice.returnDate,
+      })
+    }
+
+    const validTimes = getVisitingTimesForDay(doctor, parsedDate.getUTCDay())
+    if (!validTimes.includes(time)) {
+      return res.status(400).json({ message: 'Select a valid appointment time.' })
+    }
+
     const normalizedDate = formatDate(parsedDate)
-    const unavailable = inTemporaryUnavailability(doctor, normalizedDate)
+    const unavailable = notice
+      ? null
+      : inTemporaryUnavailability(doctor, normalizedDate)
     if (unavailable) {
       return res.status(409).json({
         message: 'The doctor is temporarily unavailable on this date.',
@@ -378,13 +409,25 @@ export const rescheduleAppointment = async (req, res, next) => {
       return res.status(404).json({ message: 'Doctor not found.' })
     }
 
+    const notice = await DoctorNotice.findOne({
+      doctorId: appointment.doctor,
+    }).select('title reason returnDate published').lean()
+    if (notice?.published) {
+      return res.status(409).json({
+        message: 'This doctor is unavailable while an unavailability notice is published.',
+        noticeTitle: notice.title,
+        reason: notice.reason,
+        returnDate: notice.returnDate,
+      })
+    }
+
     const validTimes = getVisitingTimesForDay(doctor, parsedDate.getUTCDay())
     if (!validTimes.includes(time)) {
       return res.status(400).json({ message: 'Select a valid appointment time.' })
     }
 
     const normalizedDate = formatDate(parsedDate)
-    if (inTemporaryUnavailability(doctor, normalizedDate)) {
+    if (!notice && inTemporaryUnavailability(doctor, normalizedDate)) {
       return res.status(409).json({
         message: 'The doctor is temporarily unavailable on this date.',
       })
@@ -446,6 +489,14 @@ export const confirmAppointment = async (req, res, next) => {
     }
     if (appointment.status !== 'Pending') {
       return res.status(409).json({ message: 'Only pending appointments can be confirmed.' })
+    }
+
+    const paidPayment = await Payment.findOne({
+      appointment: appointment._id,
+      status: 'Paid',
+    }).lean()
+    if (!paidPayment) {
+      return res.status(409).json({ message: 'A successful payment is required before confirming this appointment.' })
     }
 
     appointment.status = 'Confirmed'

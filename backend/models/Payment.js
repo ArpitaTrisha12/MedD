@@ -15,7 +15,7 @@ const paymentSchema = new mongoose.Schema(
     },
     provider: {
       type: String,
-      enum: ['sslcommerz', 'nagad'],
+      enum: ['demo', 'sslcommerz', 'nagad'],
       required: true,
     },
     method: {

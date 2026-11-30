@@ -6,7 +6,7 @@ import {
   fetchMyAppointments,
   rescheduleAppointment,
 } from '../services/appointmentApi'
-import { fetchMyPayments, initiatePayment, resolvePayment } from '../services/paymentApi'
+import { fetchMyPayments, initiatePayment } from '../services/paymentApi'
 import { formatTime12Hour } from '../utils/formatTime'
 import './MyAppointments.css'
 
@@ -134,28 +134,11 @@ const MyAppointments = () => {
     }
   }
 
-  const handleResolvePayment = async (payment) => {
-    setActionError('')
-    setPaymentActionId(payment._id)
-    try {
-      const updated = await resolvePayment(payment._id)
-      setPayments((current) =>
-        current.map((item) =>
-          item._id === payment._id ? { ...item, status: updated.status } : item,
-        ),
-      )
-    } catch (requestError) {
-      setActionError(requestError.response?.data?.message || 'Unable to verify payment status.')
-    } finally {
-      setPaymentActionId('')
-    }
+  const handleContinueDemoPayment = (payment) => {
+    window.location.assign(`/payment/demo?paymentId=${encodeURIComponent(payment._id)}`)
   }
 
   const handleRetryPayment = async (payment) => {
-    if (payment.method === 'nagad') {
-      setActionError('Nagad checkout is unavailable until its official integration is configured.')
-      return
-    }
     setActionError('')
     setPaymentActionId(payment._id)
     try {
@@ -202,10 +185,13 @@ const MyAppointments = () => {
       <section className="payment-history" aria-labelledby="payment-history-title">
         <div className="payment-history-heading">
           <div>
-            <span>SECURE TRANSACTIONS</span>
+            <span>DEMO MODE · NO REAL CHARGES</span>
             <h2 id="payment-history-title">Payment history</h2>
           </div>
         </div>
+        <p className="payment-history-message">
+          Payment outcomes are simulated for this academic demonstration.
+        </p>
         {paymentsLoading && (
           <p className="payment-history-message" role="status">Loading payment history...</p>
         )}
@@ -229,26 +215,32 @@ const MyAppointments = () => {
                         ? 'bKash'
                         : 'Nagad'}
                   </strong>
+                  {payment.provider === 'demo' && (
+                    <span className="payment-history-demo-badge">DEMO MODE</span>
+                  )}
                   <span>{new Date(payment.createdAt).toLocaleString()}</span>
                 </div>
                 <div className="payment-history-reference">
-                  <span>Ref: {payment.merchantTransactionId}</span>
+                  <span>
+                    {payment.provider === 'demo' ? 'Demo transaction ID: ' : 'Ref: '}
+                    {payment.merchantTransactionId}
+                  </span>
                   <strong>৳{payment.amount} {payment.currency}</strong>
                 </div>
                 <span className={`payment-status-badge ${statusClass(payment.status)}`}>
                   {payment.status}
                 </span>
-                {(payment.status === 'Pending' ||
-                  payment.status === 'Failed' ||
-                  payment.status === 'Cancelled') && (
+                {payment.provider === 'demo' &&
+                  (payment.status === 'Pending' ||
+                    payment.status === 'Failed' ||
+                    payment.status === 'Cancelled') && (
                   <div className="payment-history-actions">
                     {payment.status === 'Pending' ? (
                       <button
                         type="button"
-                        disabled={paymentActionId === payment._id}
-                        onClick={() => handleResolvePayment(payment)}
+                        onClick={() => handleContinueDemoPayment(payment)}
                       >
-                        {paymentActionId === payment._id ? 'Checking...' : 'Check status'}
+                        Continue demo checkout
                       </button>
                     ) : (
                       <button
