@@ -46,7 +46,7 @@ const AdminPaymentMonitoring = () => {
       </div>
 
       <p className="admin-payment-demo-note">
-        Demo transactions only. No external gateway or real payment is involved.
+        New transactions are demo-only. No external gateway or real payment is involved.
       </p>
 
       {loading && <p role="status">Loading payment records...</p>}
@@ -74,7 +74,9 @@ const AdminPaymentMonitoring = () => {
               </div>
               <div className="admin-payment-amount">
                 <strong>৳{payment.amount} {payment.currency}</strong>
-                <span>{formatMethod(payment)} · Demo mode</span>
+                <span>
+                  {formatMethod(payment)} · {payment.provider === 'demo' ? 'Demo mode' : 'Historical record'}
+                </span>
               </div>
               <div className="admin-payment-reference">
                 <span className={`admin-payment-status ${payment.status.toLowerCase()}`}>

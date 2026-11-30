@@ -190,7 +190,7 @@ const MyAppointments = () => {
           </div>
         </div>
         <p className="payment-history-message">
-          Payment outcomes are simulated for this academic demonstration.
+          New payment attempts are simulated; this page does not query any external gateway.
         </p>
         {paymentsLoading && (
           <p className="payment-history-message" role="status">Loading payment history...</p>

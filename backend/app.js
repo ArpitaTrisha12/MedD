@@ -32,13 +32,7 @@ const corsMiddleware = cors({
   credentials: true,
 })
 
-app.use((req, res, next) => {
-  if (req.method === 'POST' && req.path.startsWith('/api/payments/sslcommerz/')) {
-    next()
-    return
-  }
-  corsMiddleware(req, res, next)
-})
+app.use(corsMiddleware)
 app.use(express.json({ limit: '10kb' }))
 app.use(cookieParser())
 app.use('/api/auth', authRoutes)

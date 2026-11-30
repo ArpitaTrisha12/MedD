@@ -20,8 +20,6 @@ const DemoCheckout = () => {
 
   useEffect(() => {
     if (!paymentId) {
-      setError('Payment reference is missing.')
-      setLoading(false)
       return undefined
     }
 
@@ -50,6 +48,8 @@ const DemoCheckout = () => {
 
     return () => controller.abort()
   }, [paymentId])
+
+  const checkoutError = paymentId ? error : 'Payment reference is missing.'
 
   const handleOutcome = async (outcome) => {
     setError('')
@@ -81,8 +81,8 @@ const DemoCheckout = () => {
           to test the appointment flow.
         </p>
 
-        {loading && <p role="status">Loading demo payment...</p>}
-        {error && <p className="demo-checkout-error" role="alert">{error}</p>}
+        {paymentId && loading && <p role="status">Loading demo payment...</p>}
+        {checkoutError && <p className="demo-checkout-error" role="alert">{checkoutError}</p>}
 
         {payment && (
           <>

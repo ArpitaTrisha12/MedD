@@ -407,7 +407,7 @@ const Appointment = () => {
                 className="appointment-submit"
                 disabled={submitting || !date || !time}
               >
-                {submitting ? 'Reserving...' : 'Reserve Appointment'}
+                {submitting ? 'Booking...' : 'Book Appointment'}
               </button>
             </form>
           )}

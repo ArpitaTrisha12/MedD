@@ -84,87 +84,37 @@ or other medical data.
 - The Admin UI is available at `/audit-history`.
 - There are no audit-log update or delete API routes, and the Mongoose model
   rejects update/delete operations.
-- Doctors can confirm their own pending appointments with
-  `PATCH /api/appointments/:id/confirm`; the confirmation is audited.
+- Appointment confirmation requires a successful payment. A successful demo
+  payment confirms the appointment automatically; the Doctor confirmation
+  endpoint also rejects unpaid appointments.
 
 ## Payments
 
-Payments are stored in the separate MongoDB `payments` collection and are
-linked to the authenticated patient and their appointment. Amounts come from
-the appointment's server-calculated fee; browser-supplied amounts are ignored.
-Payment records contain only provider references and status metadata, never
-card numbers, CVV, passwords, or gateway credentials.
+Payments are saved in the MongoDB `payments` collection and linked to the
+authenticated patient and appointment. The amount is always read from the
+server-calculated appointment fee; browser-supplied amounts are ignored.
+Payment records contain a unique `DEMO-` transaction reference and payment
+status metadata. The application does not collect card numbers or CVV.
 
-- `POST /api/payments/checkout` (Patient) starts checkout for `bkash` or
-  `card` (`cardBrand` must be `visa` or `mastercard`).
+- `POST /api/payments/checkout` (Patient) creates or resumes a demo checkout
+  for bKash, Nagad, or Card (`cardBrand` can be `visa` or `mastercard`).
+- The returned checkout URL is the MedD `/payment/demo` page. Patients choose
+  a simulated success or failure there; no external payment gateway is called
+  and no real money is charged.
+- `POST /api/payments/:id/demo-result` (Patient) processes the selected outcome
+  for that patient's own pending demo payment. Successful outcomes mark the
+  payment Paid and appointment Confirmed; failed outcomes leave the appointment
+  Pending. A failed payment can be retried with a new transaction reference.
 - `GET /api/payments/mine` and `GET /api/payments/:id` (Patient) return only
   the signed-in patient's payment history.
-- `POST /api/payments/:id/resolve` (Patient) checks a pending attempt against
-  SSLCOMMERZ's authenticated transaction-query API. It changes status only
-  after matching the stored session, transaction reference, amount, and BDT
-  currency; successful statuses also pass the existing order-validation checks.
-- Browser fail/cancel redirects are not trusted as payment status. A retry is
-  permitted only after an attempt is recorded as Failed or Cancelled; Pending
-  attempts stay blocked until the provider confirms a terminal outcome. A
-  database unique index permits at most one Pending or Paid attempt per
-  appointment.
-- SSLCOMMERZ posts to `/api/payments/sslcommerz/success`, `/fail`, `/cancel`,
-  and `/ipn`. Paid status is set only after server-side order validation
-  confirms the transaction reference, amount, BDT currency, and non-risky
-  validation status.
-- Payment initiation, definitive gateway-initiation failure, provider-confirmed
-  failure/cancellation, and verified-payment events are written to `auditlogs`.
-- Configure `SSLCOMMERZ_MODE`, `SSLCOMMERZ_STORE_ID`,
-  `SSLCOMMERZ_STORE_PASSWORD`, and `PAYMENT_CALLBACK_BASE_URL` in the backend
-  `.env`. The callback URL must be publicly reachable over HTTPS outside local
-  sandbox development. Keep merchant credentials private.
-- Nagad is shown in the UI but checkout remains unavailable until its official
-  direct-merchant integration and credentials are configured. No unsupported
-  API requests or simulated transactions are made.
+- `GET /api/payments/admin` (Admin) provides payment monitoring with patient
+  and appointment details. Doctor and Patient roles cannot access this route.
+- A database unique index permits at most one Pending or Paid attempt per
+  appointment. Initiation, simulated outcomes, and appointment confirmation
+  are written to `auditlogs`.
+- Configure `CLIENT_ORIGIN` to the frontend origin used by the backend, for
+  example `http://localhost:5173` in local development.
 
-### Supported payment methods
-
-The SSLCOMMERZ v4 integration requests these documented gateway channels:
-
-- bKash: `multi_card_name=bkash`
-- Visa: `multi_card_name=visacard`
-- Mastercard: `multi_card_name=mastercard`
-
-These methods are available only if enabled for the merchant's SSLCOMMERZ
-store. This project has no store credentials configured, so the merchant
-account's channel activation has not been verified. Nagad checkout remains
-disabled; its logo does not mean direct Nagad processing is configured.
-
-### Configure SSLCOMMERZ sandbox credentials
-
-1. Create a sandbox account from the official
-   [SSLCOMMERZ sandbox registration page](https://developer.sslcommerz.com/registration/)
-   (the page links to the sandbox signup at `sandbox-gw.sslcommerz.com`).
-2. Complete the signup and obtain the sandbox Store ID and Store Password from
-   the sandbox merchant account. These are test credentials; production
-   credentials are separate and require merchant onboarding.
-3. Copy this backend folder's `.env.example` to `.env`, then set the credentials
-   in the backend environment only:
-
-   ```dotenv
-   SSLCOMMERZ_MODE=sandbox
-   SSLCOMMERZ_STORE_ID=your_sandbox_store_id
-   SSLCOMMERZ_STORE_PASSWORD=your_sandbox_store_password
-   PAYMENT_CALLBACK_BASE_URL=https://your-public-api-host
-   ```
-
-4. Replace the callback URL with the backend's externally reachable HTTPS
-   origin. SSLCOMMERZ must be able to reach the generated `/api/payments/sslcommerz`
-   callback endpoints; `localhost` is not reachable by the hosted gateway.
-   The integration sends an IPN URL during session creation; confirm that IPN
-   delivery is enabled for the sandbox store.
-5. Keep `.env` out of source control and never put Store ID/Password in the
-   frontend or browser environment. The backend defaults to sandbox mode;
-   production mode must use production credentials and HTTPS callbacks.
-6. Follow the vendor's
-   [v4 hosted checkout and validation guide](https://developer.sslcommerz.com/doc/v4/)
-   to run a sandbox transaction and verify the IPN/return round trip before
-   enabling production credentials.
-
-No live or sandbox transaction has been performed for this project because
-merchant credentials and a reachable callback URL are not configured.
+The visible bKash, Nagad, and Card options are demo choices only. Existing
+gateway payment records remain readable for history, but provider checkout,
+status resolution, and callback routes are not active.

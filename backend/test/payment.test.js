@@ -124,6 +124,7 @@ test('successful demo result marks payment paid and confirms the appointment', a
   const originals = {
     paymentFindOne: Payment.findOne,
     paymentFindOneAndUpdate: Payment.findOneAndUpdate,
+    paymentCreate: Payment.create,
     appointmentFindOne: Appointment.findOne,
     appointmentFindOneAndUpdate: Appointment.findOneAndUpdate,
     auditCreate: AuditLog.create,
@@ -193,6 +194,7 @@ test('failed demo result keeps the appointment pending and permits a later retry
   const originals = {
     paymentFindOne: Payment.findOne,
     paymentFindOneAndUpdate: Payment.findOneAndUpdate,
+    paymentCreate: Payment.create,
     appointmentFindOne: Appointment.findOne,
     appointmentFindOneAndUpdate: Appointment.findOneAndUpdate,
     auditCreate: AuditLog.create,
@@ -209,11 +211,20 @@ test('failed demo result keeps the appointment pending and permits a later retry
     merchantTransactionId: 'DEMO-456',
   }
   const appointment = { _id: payment.appointment, status: 'Pending' }
+  let retryPayment
   let appointmentUpdateAttempted = false
-  Payment.findOne = () => createLeanResult(payment)
+  Payment.findOne = (filter) =>
+    createLeanResult(filter.provider === 'demo' ? payment : null)
   Payment.findOneAndUpdate = async (_filter, update) => {
     Object.assign(payment, update.$set)
     return payment
+  }
+  Payment.create = async (document) => {
+    retryPayment = {
+      ...document,
+      _id: '507f1f77bcf86cd799439015',
+    }
+    return retryPayment
   }
   Appointment.findOne = async () => appointment
   Appointment.findOneAndUpdate = async () => {
@@ -238,9 +249,23 @@ test('failed demo result keeps the appointment pending and permits a later retry
     assert.equal(appointment.status, 'Pending')
     assert.equal(appointmentUpdateAttempted, false)
     assert.equal(res.body.payment.status, 'Failed')
+
+    const retryRes = createResponse()
+    await initiatePayment(
+      {
+        body: { appointmentId: appointment._id, method: 'card', cardBrand: 'visa' },
+        user: { _id: payment.patient },
+      },
+      retryRes,
+      (error) => { throw error },
+    )
+    assert.equal(retryRes.statusCode, 201)
+    assert.equal(retryPayment.status, 'Pending')
+    assert.notEqual(retryPayment.merchantTransactionId, payment.merchantTransactionId)
   } finally {
     Payment.findOne = originals.paymentFindOne
     Payment.findOneAndUpdate = originals.paymentFindOneAndUpdate
+    Payment.create = originals.paymentCreate
     Appointment.findOne = originals.appointmentFindOne
     Appointment.findOneAndUpdate = originals.appointmentFindOneAndUpdate
     AuditLog.create = originals.auditCreate
