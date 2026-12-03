@@ -99,7 +99,6 @@ const App = () => {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/doctors/:speciality"
           element={

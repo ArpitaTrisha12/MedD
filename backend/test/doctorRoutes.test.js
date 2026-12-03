@@ -6,9 +6,9 @@ import Doctor from '../models/Doctor.js'
 import { getFeaturedDoctors } from '../controllers/doctorController.js'
 import doctorRoutes from '../routes/doctorRoutes.js'
 
-test('featured doctors are limited to five public fields', async () => {
+test('featured doctors are limited to eight public fields', async () => {
   const originalFind = Doctor.find
-  const doctors = Array.from({ length: 6 }, (_, index) => ({
+  const doctors = Array.from({ length: 10 }, (_, index) => ({
     _id: `doctor-${index + 1}`,
     order: index + 1,
     name: `Doctor ${index + 1}`,
@@ -52,8 +52,8 @@ test('featured doctors are limited to five public fields', async () => {
 
     assert.equal(selectedFields, '_id name image speciality division')
     assert.deepEqual(sortedFields, { order: 1 })
-    assert.equal(resultLimit, 5)
-    assert.equal(responseBody.length, 5)
+    assert.equal(resultLimit, 8)
+    assert.equal(responseBody.length, 8)
     assert.deepEqual(Object.keys(responseBody[0]), [
       '_id',
       'name',

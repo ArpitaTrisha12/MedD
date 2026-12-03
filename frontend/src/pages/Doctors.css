@@ -8,12 +8,12 @@
 
 .doctors-page > h2 {
   font-size: 28px;
-  color: #262626;
+  color: #173b59;
   margin-bottom: 10px;
 }
 
 .doctors-subtitle {
-  color: #666;
+  color: #64748b;
   font-size: 14px;
   margin-bottom: 35px;
 }
@@ -39,15 +39,15 @@
 .doctors-filter h3 {
   font-size: 18px;
   margin-bottom: 10px;
-  color: #333;
+  color: #173b59;
 }
 
 .doctors-filter button {
   padding: 12px 15px;
-  border: 1px solid #ddd;
+  border: 1px solid #d9e7e5;
   background: white;
-  color: #444;
-  border-radius: 6px;
+  color: #49667d;
+  border-radius: 8px;
   text-align: left;
   cursor: pointer;
   font-size: 14px;
@@ -56,9 +56,9 @@
 
 .doctors-filter button:hover,
 .doctors-filter button.active {
-  background: #e9edff;
-  border-color: #5f6fff;
-  color: #5f6fff;
+  background: #e4f3f5;
+  border-color: #176b70;
+  color: #176b70;
   font-weight: 600;
 }
 
@@ -79,7 +79,7 @@
 }
 
 .doctors-topbar > h3 {
-  color: #333;
+  color: #173b59;
   font-size: 21px;
   margin: 0;
 }
@@ -96,16 +96,16 @@
 .district-filter label {
   font-size: 13px;
   font-weight: 600;
-  color: #444;
+  color: #49667d;
 }
 
 .district-filter select {
   width: 100%;
   padding: 11px 14px;
-  border: 1px solid #ddd;
-  border-radius: 7px;
+  border: 1px solid #d9e7e5;
+  border-radius: 8px;
   background: white;
-  color: #333;
+  color: #173b59;
   font-size: 14px;
   cursor: pointer;
   outline: none;
@@ -113,8 +113,8 @@
 }
 
 .district-filter select:focus {
-  border-color: #5f6fff;
-  box-shadow: 0 0 0 3px rgba(95, 111, 255, 0.12);
+  border-color: #4a9a8d;
+  box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.12);
 }
 
 /* Doctor Grid */
@@ -128,24 +128,24 @@
 /* Doctor Card */
 
 .doctor-card {
-  border: 1px solid #ddd;
+  border: 1px solid #d9e7e5;
   border-radius: 12px;
   overflow: hidden;
   background: white;
   transition: all 0.3s ease;
-  cursor: pointer;
+  cursor: default;
 }
 
 .doctor-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
-  border-color: #b8c0ff;
+  border-color: #a9cdc4;
 }
 
 /* Doctor Image */
 
 .doctor-image {
-  background: #eaefff;
+  background: #eaf5f2;
   height: 210px;
   display: flex;
   justify-content: center;
@@ -188,18 +188,18 @@
 
 .doctor-info h3 {
   font-size: 17px;
-  color: #262626;
+  color: #173b59;
   margin-bottom: 6px;
 }
 
 .doctor-info p {
-  color: #666;
+  color: #64748b;
   font-size: 13px;
   margin-bottom: 6px;
 }
 
 .doctor-info .doctor-degree {
-  color: #888;
+  color: #82939b;
   font-size: 12px;
 }
 
@@ -210,7 +210,7 @@
   padding: 11px;
   border: none;
   border-radius: 7px;
-  background: #5f6fff;
+  background: #176b70;
   color: white;
   cursor: pointer;
   margin-top: 10px;
@@ -220,9 +220,9 @@
 }
 
 .doctor-info button:hover {
-  background: #4657e8;
+  background: #12575c;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(95, 111, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(23, 107, 112, 0.22);
 }
 
 /* No Doctors Found */

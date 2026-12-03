@@ -69,6 +69,7 @@ const Home = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const { user } = useAuth()
+  const canBookAppointments = user?.role === 'Patient'
   const { doctors, isLoading, error } = useDoctors({ featured: true })
 
   const [review, setReview] = useState({
@@ -133,10 +134,6 @@ const Home = () => {
       return () => clearTimeout(timer)
     }
   }, [location.pathname, location.hash])
-
-  const handleProtectedNavigation = (path) => {
-    navigate(user ? path : '/login')
-  }
 
   const handleReviewSubmit = async (e) => {
     e.preventDefault()
@@ -206,17 +203,15 @@ const Home = () => {
             </p>
           </div>
 
-          <button
-            className="hero-button"
-            onClick={() => handleProtectedNavigation('/doctors')}
-          >
-            Find Doctors
-            <img src={assets.arrow_icon} alt="" />
-          </button>
-        </div>
-
-        <div className="hero-right">
-          <img src={assets.header_img} alt="MedD healthcare professionals" />
+          {canBookAppointments && (
+            <button
+              className="hero-button"
+              onClick={() => navigate('/doctors')}
+            >
+              Book an Appointment
+              <img src={assets.arrow_icon} alt="" />
+            </button>
+          )}
         </div>
 
       </section>
@@ -257,9 +252,7 @@ const Home = () => {
               className="speciality-item"
               key={index}
               onClick={() =>
-                handleProtectedNavigation(
-                  `/doctors?speciality=${encodeURIComponent(item.speciality)}`
-                )
+                navigate(`/doctors?speciality=${encodeURIComponent(item.speciality)}`)
               }
             >
               <img src={item.image} alt={item.speciality} />
@@ -274,7 +267,7 @@ const Home = () => {
       <section className="top-doctors" id="more-doctors">
 
         <div className="section-heading">
-          <h2>Top Doctors to Book</h2>
+          <h2>{canBookAppointments ? 'Top Doctors to Book' : 'Meet Our Doctors'}</h2>
         </div>
 
         <div className="top-doctors-grid">
@@ -283,13 +276,13 @@ const Home = () => {
 
           {error && <p role="alert">{error}</p>}
 
-          {!isLoading && !error && doctors.slice(0, 5).map((doctor) => (
+          {!isLoading && !error && doctors.map((doctor) => (
             <div
-              className="top-doctor-card"
+              className={`top-doctor-card${canBookAppointments ? ' is-interactive' : ''}`}
               key={doctor._id}
-              onClick={() =>
-                handleProtectedNavigation(`/appointment/${doctor._id}`)
-              }
+              onClick={canBookAppointments
+                ? () => navigate(`/appointment/${doctor._id}`)
+                : undefined}
             >
               <img
                 className="top-doctor-image"
@@ -301,7 +294,7 @@ const Home = () => {
 
                 <p className="doctor-status">
                   <span></span>
-                  View Profile
+                  {canBookAppointments ? 'View Profile' : 'Our Specialist'}
                 </p>
 
                 <h3>{doctor.name}</h3>
@@ -353,6 +346,19 @@ const Home = () => {
                   )
                 })()}
 
+                {canBookAppointments && (
+                  <button
+                    type="button"
+                    className="top-doctor-book-button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      navigate(`/appointment/${doctor._id}`)
+                    }}
+                  >
+                    Book Appointment
+                  </button>
+                )}
+
                 <p className="doctor-speciality">
                   {doctor.speciality}
                 </p>
@@ -369,7 +375,7 @@ const Home = () => {
 
         <button
           className="more-doctors-button"
-          onClick={() => handleProtectedNavigation('/doctors')}
+          onClick={() => navigate('/doctors')}
         >
           More Doctors
         </button>

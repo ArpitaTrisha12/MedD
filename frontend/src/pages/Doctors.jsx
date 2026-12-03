@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { doctorImages, specialityData } from '../assets/assets'
 import useDoctors from '../hooks/useDoctors'
+import useAuth from '../context/useAuth'
 import './Doctors.css'
 
 const divisions = [
@@ -19,6 +20,8 @@ const Doctors = () => {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const { doctors, isLoading, error } = useDoctors()
+  const { user } = useAuth()
+  const canBookAppointments = user?.role === 'Patient'
 
   const selectedSpeciality = searchParams.get('speciality') || ''
   const selectedDivision =
@@ -67,7 +70,7 @@ const Doctors = () => {
       <h2>Find Your Doctor</h2>
 
       <p className="doctors-subtitle">
-        Browse through our trusted doctors and book your appointment.
+        Browse our trusted doctors and find the right specialist for your care.
       </p>
 
       <div className="doctors-container">
@@ -170,13 +173,15 @@ const Doctors = () => {
                     {doctor.degree} • {doctor.experience}
                   </p>
 
-                  <button
-                    onClick={() =>
-                      navigate(`/appointment/${doctor._id}`)
-                    }
-                  >
-                    Book Appointment
-                  </button>
+                  {canBookAppointments && (
+                    <button
+                      onClick={() =>
+                        navigate(`/appointment/${doctor._id}`)
+                      }
+                    >
+                      Book Appointment
+                    </button>
+                  )}
 
                 </div>
               </div>

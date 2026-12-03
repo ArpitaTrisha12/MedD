@@ -7,7 +7,7 @@ export const getFeaturedDoctors = async (_req, res, next) => {
     const doctors = await Doctor.find()
       .select('_id name image speciality division')
       .sort({ order: 1 })
-      .limit(5)
+      .limit(8)
       .lean()
 
     res.json(doctors.map((doctor) => ({

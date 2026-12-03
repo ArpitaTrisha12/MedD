@@ -55,36 +55,36 @@
 }
 
 .nav-link:hover {
-  color: #1d639f;
-  background: #eff7fc;
+  color: #176b70;
+  background: #edf6f2;
 }
 
 .nav-link.active {
-  color: #1d639f;
-  background: #eaf5fb;
+  color: #176b70;
+  background: #e4f3f5;
 }
 
 /* Create Account Button */
 
 .create-account {
-  background: #2879c7;
+  background: #176b70;
   color: white;
-  border: 1px solid #2879c7;
+  border: 1px solid #176b70;
   padding: 11px 23px;
   border-radius: 12px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 650;
-  box-shadow: 0 4px 11px rgba(40, 121, 199, 0.18);
+  box-shadow: 0 4px 11px rgba(23, 107, 112, 0.18);
   transition: all 0.2s ease;
 }
 
 .create-account:hover {
-  background: #1d5e9f;
-  border-color: #1d5e9f;
+  background: #12575c;
+  border-color: #12575c;
   color: white;
   transform: translateY(-1px);
-  box-shadow: 0 7px 15px rgba(40, 121, 199, 0.24);
+  box-shadow: 0 7px 15px rgba(23, 107, 112, 0.24);
 }
 
 .navbar-actions {
@@ -376,8 +376,8 @@
 }
 
 .profile-dropdown button:hover {
-  background: #eff7fc;
-  color: #1d639f;
+  background: #edf6f2;
+  color: #176b70;
 }
 
 .profile-dropdown .logout-option {
