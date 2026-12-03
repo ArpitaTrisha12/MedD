@@ -5,13 +5,14 @@
 
 .home {
   width: 100%;
-  background-color: #fbfeff;
+  background-color: #f7fbff;
   background-image:
-    radial-gradient(circle at 9% 17%, rgba(93, 197, 207, 0.09) 0 92px, transparent 93px),
-    radial-gradient(circle at 89% 46%, rgba(113, 190, 225, 0.08) 0 136px, transparent 137px),
+    radial-gradient(circle at 9% 17%, rgba(93, 197, 207, 0.07) 0 92px, transparent 93px),
+    radial-gradient(circle at 89% 46%, rgba(113, 190, 225, 0.06) 0 136px, transparent 137px),
     url('/medical-pattern.svg');
-  background-repeat: no-repeat, no-repeat, repeat;
+  background-repeat: no-repeat;
   background-size: auto, auto, 260px 220px;
+  background-position: left top, right top, right 52%;
 }
 
 /* =================================
@@ -56,7 +57,7 @@
 }
 
 .hero-left {
-  flex: 0 1 58%;
+  flex: 0 1 63%;
   min-width: 0;
   color: #123d54;
   position: relative;
@@ -133,7 +134,7 @@
 }
 
 .hero-right {
-  flex: 0 1 42%;
+  flex: 0 1 37%;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -520,6 +521,31 @@
   margin-bottom: 7px;
 }
 
+.top-doctor-review-summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  color: #b57b1c;
+  font-size: 12px;
+}
+
+.top-doctor-review-summary > span {
+  color: #e6a832;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.top-doctor-review-summary strong {
+  color: #315568;
+  font-size: 12px;
+}
+
+.top-doctor-review-summary small {
+  color: #82939b;
+  font-size: 10px;
+}
+
 .doctor-speciality,
 .doctor-division {
   color: #606775;
@@ -796,64 +822,8 @@
 
 .home-footer {
   width: 100%;
-  padding-top: 55px;
+  padding-top: 0;
   border-top: 1px solid #e2e5eb;
-}
-
-.footer-main {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1.3fr;
-  gap: 55px;
-  padding: 0 0 45px;
-}
-
-.footer-about img {
-  width: 150px;
-  max-height: 65px;
-  object-fit: contain;
-  object-position: left;
-  margin-bottom: 18px;
-}
-
-.footer-about p {
-  max-width: 430px;
-  color: #626b7b;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.footer-links,
-.footer-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.footer-links h3,
-.footer-contact h3 {
-  color: #1f2937;
-  font-size: 17px;
-  margin-bottom: 8px;
-}
-
-.footer-links button {
-  width: fit-content;
-  padding: 0;
-  border: none;
-  background: none;
-  color: #626b7b;
-  font-size: 14px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.footer-links button:hover {
-  color: #4056d8;
-}
-
-.footer-contact p {
-  color: #626b7b;
-  font-size: 14px;
 }
 
 .footer-bottom {
@@ -868,10 +838,6 @@
 }
 #more-doctors {
   scroll-margin-top: 110px;
-}
-
-#contact-section {
-  scroll-margin-top: 20px;
 }
 
 /* =================================
@@ -889,7 +855,7 @@
   }
 
   .hero-left h1 {
-    font-size: 38px;
+    font-size: clamp(32px, 3.7vw, 42px);
   }
 
   .hero-right img {
@@ -1113,17 +1079,6 @@
     padding: 22px 18px;
   }
 
-  /* Footer */
-
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-
-  .footer-about {
-    grid-column: 1 / -1;
-  }
-
 }
 
 /* =================================
@@ -1219,14 +1174,6 @@
 
   .appointment-review-layout .review-form {
     padding: 22px 16px;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-about {
-    grid-column: auto;
   }
 
 }

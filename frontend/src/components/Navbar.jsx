@@ -96,24 +96,6 @@ const Navbar = () => {
     }
   }
 
-  // Contact navigation
-  const handleContactClick = (e) => {
-    e.preventDefault()
-    setShowMenu(false)
-    closeSearch()
-
-    if (location.pathname === '/') {
-      document.getElementById('contact-section')?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'end'
-      })
-
-      window.history.replaceState(null, '', '/#contact-section')
-    } else {
-      navigate('/#contact-section')
-    }
-  }
-
   const handleLogout = async () => {
     setLogoutError('')
 
@@ -168,17 +150,16 @@ const Navbar = () => {
         </li>
 
         <li>
-          <a
-            href="/#contact-section"
-            className={
-              location.pathname === '/' && location.hash === '#contact-section'
-                ? 'nav-link active'
-                : 'nav-link'
-            }
-            onClick={handleContactClick}
+          <NavLink
+            to="/contact"
+            className={linkClass}
+            onClick={() => {
+              setShowMenu(false)
+              closeSearch()
+            }}
           >
             CONTACT
-          </a>
+          </NavLink>
         </li>
 
       </ul>

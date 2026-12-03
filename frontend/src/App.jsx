@@ -58,15 +58,8 @@ const App = () => {
           element={<Navigate to="/#more-doctors" replace />}
         />
 
-        {/* Protected Routes */}
-        <Route
-          path="/contact"
-          element={
-            <ProtectedRoute>
-              <Contact />
-            </ProtectedRoute>
-          }
-        />
+        {/* Public Contact Page */}
+        <Route path="/contact" element={<Contact />} />
 
         {/* Profile Setup */}
         <Route

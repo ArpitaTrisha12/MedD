@@ -38,6 +38,14 @@ const featureItems = [
   },
 ]
 
+const formatStatCount = (value) => {
+  const count = Number(value)
+  if (count < 10) return count.toLocaleString()
+
+  const lowerBound = Math.floor(count / 5) * 5
+  return `${lowerBound.toLocaleString()}+`
+}
+
 const HealthcareIcon = ({ name }) => {
   const paths = {
     doctors: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M20 8v6m-3-3h6" /></>,
@@ -73,6 +81,9 @@ const Home = () => {
   const [reviewMessage, setReviewMessage] = useState('')
   const [homepageStats, setHomepageStats] = useState(null)
   const [statsError, setStatsError] = useState('')
+  const communityRating = reviews.length
+    ? reviews.reduce((total, item) => total + Number(item.rating), 0) / reviews.length
+    : null
 
   useEffect(() => {
     const controller = new AbortController()
@@ -96,18 +107,15 @@ const Home = () => {
     return () => controller.abort()
   }, [])
 
-  // About and Contact section scrolling
+  // About section scrolling
   useEffect(() => {
-    if (
-      location.hash === '#more-doctors' ||
-      location.hash === '#contact-section'
-    ) {
+    if (location.hash === '#more-doctors') {
       const timer = setTimeout(() => {
         document.getElementById(
           location.hash.substring(1)
         )?.scrollIntoView({
           behavior: 'smooth',
-          block: location.hash === '#contact-section' ? 'end' : 'start'
+          block: 'start'
         })
       }, 150)
 
@@ -193,7 +201,7 @@ const Home = () => {
             <div className="home-stat-copy">
               <strong>
                 {homepageStats
-                  ? Number(homepageStats[item.key]).toLocaleString()
+                  ? formatStatCount(homepageStats[item.key])
                   : statsError ? '—' : '...'}
               </strong>
               <h2>{item.label}</h2>
@@ -268,6 +276,17 @@ const Home = () => {
                 </p>
 
                 <h3>{doctor.name}</h3>
+
+                {communityRating !== null && (
+                  <p
+                    className="top-doctor-review-summary"
+                    aria-label={`MedD community average ${communityRating.toFixed(1)} out of 5 from ${reviews.length} reviews`}
+                  >
+                    <span aria-hidden="true">★</span>
+                    <strong>{communityRating.toFixed(1)}</strong>
+                    <small>MedD reviews · {reviews.length}</small>
+                  </p>
+                )}
 
                 <p className="doctor-speciality">
                   {doctor.speciality}
@@ -476,48 +495,7 @@ const Home = () => {
       </section>
 
       {/* Footer */}
-      <footer className="home-footer" id="contact-section">
-
-        <div className="footer-main">
-
-          <div className="footer-about">
-            <img src={assets.logo} alt="MedD Logo" />
-
-            <p>
-              MedD helps patients find suitable doctors and book appointments
-              conveniently across Bangladesh.
-            </p>
-          </div>
-
-          <div className="footer-links">
-
-            <h3>COMPANY</h3>
-
-            <button onClick={() => navigate('/')}>
-              Home
-            </button>
-
-            <button onClick={() => navigate('/#more-doctors')}>
-              About Us
-            </button>
-
-            <button onClick={() => navigate('/#contact-section')}>
-              Contact
-            </button>
-
-          </div>
-
-          <div className="footer-contact">
-
-            <h3>GET IN TOUCH</h3>
-
-            <p>Email: medd129@gmail.com</p>
-            <p>Location: Bangladesh</p>
-
-          </div>
-
-        </div>
-
+      <footer className="home-footer">
         <div className="footer-bottom">
           <p>
             Copyright © 2026 MedD. All Rights Reserved.

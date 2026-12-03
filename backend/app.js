@@ -13,6 +13,7 @@ import accountRoutes from './routes/accountRoutes.js'
 import auditLogRoutes from './routes/auditLogRoutes.js'
 import paymentRoutes from './routes/paymentRoutes.js'
 import doctorNoticeRoutes from './routes/doctorNoticeRoutes.js'
+import contactRoutes from './routes/contactRoutes.js'
 
 const app = express()
 
@@ -47,6 +48,7 @@ app.use('/api/health-reports', healthReportRoutes)
 app.use('/api/accounts', accountRoutes)
 app.use('/api/audit-logs', auditLogRoutes)
 app.use('/api/payments', paymentRoutes)
+app.use('/api/contact', contactRoutes)
 
 app.use((error, _req, res, _next) => {
   console.error('API request failed:', error.message)
