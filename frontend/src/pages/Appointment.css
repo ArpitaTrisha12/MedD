@@ -758,6 +758,109 @@
   font-weight: 800;
 }
 
+.doctor-patient-reviews {
+  max-width: 1240px;
+  margin: 28px auto 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #c8dce8;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(235, 247, 251, 0.96), rgba(255, 255, 255, 0.96)),
+    url('/medical-pattern.svg') right center / 360px 300px no-repeat;
+  box-shadow: 0 12px 30px rgba(23, 59, 87, 0.09);
+}
+
+.doctor-patient-reviews-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.doctor-patient-reviews-heading > div > span {
+  color: #0f8179;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.doctor-patient-reviews-heading h2 {
+  margin: 5px 0 0;
+  color: #173b57;
+  font-size: clamp(20px, 2.5vw, 27px);
+}
+
+.doctor-patient-reviews-heading > p,
+.doctor-reviews-empty {
+  color: #607986;
+  font-size: 13px;
+}
+
+.doctor-patient-review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+
+.doctor-patient-review {
+  padding: 17px;
+  border: 1px solid #d5e6ed;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.doctor-patient-review-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doctor-patient-review-heading > strong {
+  color: #173b57;
+  font-size: 14px;
+}
+
+.doctor-patient-review-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  color: #536e7b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.doctor-patient-review-rating > span {
+  color: #e9a82d;
+  letter-spacing: 1px;
+}
+
+.doctor-patient-review > p {
+  margin: 12px 0;
+  color: #405c69;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.doctor-patient-review > time {
+  color: #82939b;
+  font-size: 11px;
+}
+
+.doctor-review-error {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .doctor-patient-reviews-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .payment-summary .payment-total strong {
   color: #0f9d91;
   font-size: 19px;

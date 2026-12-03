@@ -4,7 +4,7 @@ import { assets, doctorImages, specialityData } from '../assets/assets'
 import { useNavigate, useLocation } from 'react-router-dom'
 import useAuth from '../context/useAuth'
 import useDoctors from '../hooks/useDoctors'
-import { createReview, fetchReviews } from '../services/reviewApi'
+import { createReview, fetchReviewRatings } from '../services/reviewApi'
 import { fetchHomepageStats } from '../services/homepageApi'
 import './Home.css'
 
@@ -74,16 +74,21 @@ const Home = () => {
   const [review, setReview] = useState({
     name: user?.name || '',
     email: user?.email || '',
+    doctorId: '',
     rating: 5,
     message: ''
   })
-  const [reviews, setReviews] = useState([])
+  const [reviewRatings, setReviewRatings] = useState([])
+  const [ratingsError, setRatingsError] = useState('')
   const [reviewMessage, setReviewMessage] = useState('')
   const [homepageStats, setHomepageStats] = useState(null)
   const [statsError, setStatsError] = useState('')
-  const communityRating = reviews.length
-    ? reviews.reduce((total, item) => total + Number(item.rating), 0) / reviews.length
-    : null
+  const ratingsByDoctor = new Map(
+    reviewRatings.map(({ doctorId, rating, reviewCount }) => [
+      doctorId,
+      { rating: Number(rating), count: Number(reviewCount) },
+    ]),
+  )
 
   useEffect(() => {
     const controller = new AbortController()
@@ -101,9 +106,15 @@ const Home = () => {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetchReviews(controller.signal)
-      .then(setReviews)
-      .catch(() => setReviews([]))
+    fetchReviewRatings(controller.signal)
+      .then(setReviewRatings)
+      .catch((requestError) => {
+        if (controller.signal.aborted) return
+        setRatingsError(
+          requestError.response?.data?.message ||
+          'Doctor ratings are temporarily unavailable.',
+        )
+      })
     return () => controller.abort()
   }, [])
 
@@ -142,10 +153,28 @@ const Home = () => {
     try {
       const savedReview = await createReview({
         name: review.name || user.name,
+        doctorId: review.doctorId,
         rating: review.rating,
         message: review.message,
       })
-      setReviews((current) => [savedReview, ...current])
+      setRatingsError('')
+      setReviewRatings((current) => {
+        const existing = current.find((item) => item.doctorId === savedReview.doctorId)
+        const previousCount = Number(existing?.reviewCount || 0)
+        const nextCount = previousCount + 1
+        const nextRating = (
+          Number(existing?.rating || 0) * previousCount + Number(savedReview.rating)
+        ) / nextCount
+        const updatedRating = {
+          doctorId: savedReview.doctorId,
+          rating: nextRating,
+          reviewCount: nextCount,
+        }
+
+        return existing
+          ? current.map((item) => item.doctorId === savedReview.doctorId ? updatedRating : item)
+          : [...current, updatedRating]
+      })
       setReview((current) => ({ ...current, message: '', rating: 5 }))
       setReviewMessage('Your review was saved successfully.')
     } catch (requestError) {
@@ -277,16 +306,52 @@ const Home = () => {
 
                 <h3>{doctor.name}</h3>
 
-                {communityRating !== null && (
-                  <p
-                    className="top-doctor-review-summary"
-                    aria-label={`MedD community average ${communityRating.toFixed(1)} out of 5 from ${reviews.length} reviews`}
-                  >
-                    <span aria-hidden="true">★</span>
-                    <strong>{communityRating.toFixed(1)}</strong>
-                    <small>MedD reviews · {reviews.length}</small>
-                  </p>
-                )}
+                {(() => {
+                  const summary = ratingsByDoctor.get(doctor._id)
+                  const rating = summary ? summary.rating : 0
+                  const formattedRating = Number.isInteger(rating)
+                    ? String(rating)
+                    : rating.toFixed(1)
+                  const roundedRating = Math.round(rating * 2) / 2
+                  const ratingLabel = ratingsError
+                    ? 'Ratings unavailable'
+                    : summary
+                      ? `${summary.count} ${summary.count === 1 ? 'review' : 'reviews'}`
+                      : 'No reviews yet'
+
+                  return (
+                    <div
+                      className="top-doctor-review-summary"
+                      role="img"
+                      aria-label={ratingsError
+                        ? `${doctor.name}: ratings unavailable`
+                        : summary
+                          ? `${doctor.name}: ${formattedRating} out of 5 from ${ratingLabel}`
+                          : `${doctor.name}: 0 out of 5, no reviews yet`}
+                    >
+                      {summary && (
+                        <span className="doctor-rating-stars" aria-hidden="true">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <span
+                              className={
+                                roundedRating >= star
+                                  ? 'is-filled'
+                                  : roundedRating >= star - 0.5
+                                    ? 'is-half'
+                                    : 'is-empty'
+                              }
+                              key={star}
+                            >
+                              ★
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                      <strong>{ratingsError ? '—' : `${formattedRating}/5`}</strong>
+                      <small>{ratingsError ? ratingLabel : summary ? ratingLabel : '0 reviews'}</small>
+                    </div>
+                  )
+                })()}
 
                 <p className="doctor-speciality">
                   {doctor.speciality}
@@ -356,6 +421,31 @@ const Home = () => {
                   }
                   required
                 />
+              </div>
+
+              <div className="review-field">
+                <label htmlFor="review-doctor">Choose a doctor to review</label>
+                <select
+                  id="review-doctor"
+                  value={review.doctorId}
+                  onChange={(e) =>
+                    setReview({
+                      ...review,
+                      doctorId: e.target.value,
+                    })
+                  }
+                  required
+                  disabled={isLoading || doctors.length === 0}
+                >
+                  <option value="">
+                    {isLoading ? 'Loading doctors...' : 'Select a doctor'}
+                  </option>
+                  {doctors.map((doctor) => (
+                    <option value={doctor._id} key={doctor._id}>
+                      {doctor.name} — {doctor.speciality}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="review-field">
@@ -446,7 +536,7 @@ const Home = () => {
             </button>
 
             <p className="review-note">
-              Reviews are saved securely to MedD.
+            Your review and rating will appear on the selected doctor's profile.
             </p>
             {reviewMessage && (
               <p className="review-status" role="status">
@@ -455,26 +545,6 @@ const Home = () => {
             )}
 
           </form>
-
-          {reviews.length > 0 && (
-            <div className="saved-reviews">
-              <h3>Recent Patient Reviews</h3>
-              {reviews.slice(0, 3).map((item) => (
-                <article className="saved-review-card" key={item._id}>
-                  <div>
-                    <strong>{item.name}</strong>
-                    <span>{'★'.repeat(item.rating)}{'☆'.repeat(5 - item.rating)}</span>
-                  </div>
-                  <p>{item.message}</p>
-                  {item.createdAt && (
-                    <time dateTime={item.createdAt}>
-                      {new Date(item.createdAt).toLocaleDateString()}
-                    </time>
-                  )}
-                </article>
-              ))}
-            </div>
-          )}
 
         </div>
 

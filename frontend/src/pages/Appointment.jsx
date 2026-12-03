@@ -7,6 +7,8 @@ import {
   fetchAppointmentAvailability,
 } from '../services/appointmentApi'
 import { initiatePayment } from '../services/paymentApi'
+import { fetchDoctorReviews } from '../services/reviewApi'
+import useAuth from '../context/useAuth'
 import { formatTime12Hour } from '../utils/formatTime'
 import './Appointment.css'
 
@@ -37,6 +39,7 @@ const addDays = (date, days) => {
 const Appointment = () => {
   const { docId } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
   const [doctor, setDoctor] = useState(null)
   const [loadingDoctor, setLoadingDoctor] = useState(true)
   const [doctorError, setDoctorError] = useState('')
@@ -51,12 +54,23 @@ const Appointment = () => {
   const [cardBrand, setCardBrand] = useState('visa')
   const [paymentError, setPaymentError] = useState('')
   const [startingPayment, setStartingPayment] = useState(false)
+  const [doctorReviewState, setDoctorReviewState] = useState({
+    doctorId: '',
+    reviews: [],
+    error: '',
+  })
 
   const minimumDate = useMemo(
     () => formatDateInput(addDays(new Date(), 7)),
     [],
   )
   const doctorNotice = doctor?.notice?.published ? doctor.notice : null
+  const hasCurrentDoctorReviews = doctorReviewState.doctorId === docId
+  const doctorReviews = hasCurrentDoctorReviews ? doctorReviewState.reviews : []
+  const reviewsError = hasCurrentDoctorReviews ? doctorReviewState.error : ''
+  const reviewsLoading = Boolean(
+    doctor && user?.role === 'Patient' && !hasCurrentDoctorReviews,
+  )
 
   useEffect(() => {
     const controller = new AbortController()
@@ -79,6 +93,30 @@ const Appointment = () => {
 
     return () => controller.abort()
   }, [docId])
+
+  useEffect(() => {
+    if (!doctor || user?.role !== 'Patient') return undefined
+
+    const controller = new AbortController()
+    fetchDoctorReviews(docId, controller.signal)
+      .then((reviews) => setDoctorReviewState({
+        doctorId: docId,
+        reviews,
+        error: '',
+      }))
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          setDoctorReviewState({
+            doctorId: docId,
+            reviews: [],
+            error: error.response?.data?.message ||
+              'Unable to load reviews for this doctor.',
+          })
+        }
+      })
+
+    return () => controller.abort()
+  }, [doctor, docId, user?.role])
 
   useEffect(() => {
     if (!doctor || !date) {
@@ -413,6 +451,52 @@ const Appointment = () => {
           )}
         </section>
       </div>
+
+      {user?.role === 'Patient' && (
+        <section className="doctor-patient-reviews" aria-labelledby="doctor-reviews-title">
+          <div className="doctor-patient-reviews-heading">
+            <div>
+              <span>PRIVATE PATIENT FEEDBACK</span>
+              <h2 id="doctor-reviews-title">Patient reviews for {doctor.name}</h2>
+            </div>
+            <p>Visible only to signed-in patients.</p>
+          </div>
+
+          {reviewsLoading && <p role="status">Loading patient reviews...</p>}
+          {reviewsError && <p className="doctor-review-error" role="alert">{reviewsError}</p>}
+          {!reviewsLoading && !reviewsError && doctorReviews.length === 0 && (
+            <p className="doctor-reviews-empty">No patient reviews for this doctor yet.</p>
+          )}
+
+          {!reviewsLoading && !reviewsError && doctorReviews.length > 0 && (
+            <div className="doctor-patient-review-list">
+              {doctorReviews.map((review) => (
+                <article className="doctor-patient-review" key={review._id}>
+                  <div className="doctor-patient-review-heading">
+                    <strong>{review.name}</strong>
+                    <span
+                      className="doctor-patient-review-rating"
+                      role="img"
+                      aria-label={`${review.rating} out of 5`}
+                    >
+                      <span aria-hidden="true">
+                        {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
+                      </span>
+                      {review.rating}/5
+                    </span>
+                  </div>
+                  <p>{review.message}</p>
+                  {review.createdAt && (
+                    <time dateTime={review.createdAt}>
+                      {new Date(review.createdAt).toLocaleDateString()}
+                    </time>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </div>
   )
 }

@@ -5,14 +5,15 @@
 
 .home {
   width: 100%;
-  background-color: #f7fbff;
+  background-color: #eef6fc;
   background-image:
-    radial-gradient(circle at 9% 17%, rgba(93, 197, 207, 0.07) 0 92px, transparent 93px),
-    radial-gradient(circle at 89% 46%, rgba(113, 190, 225, 0.06) 0 136px, transparent 137px),
-    url('/medical-pattern.svg');
-  background-repeat: no-repeat;
-  background-size: auto, auto, 260px 220px;
-  background-position: left top, right top, right 52%;
+    url('/medical-pattern.svg'),
+    radial-gradient(circle at 8% 12%, rgba(76, 182, 203, 0.13) 0 100px, transparent 101px),
+    radial-gradient(circle at 92% 43%, rgba(94, 165, 211, 0.1) 0 150px, transparent 151px),
+    linear-gradient(180deg, #f3f9fd 0%, #f8fbfe 48%, #edf6fb 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 520px 440px, auto, auto, auto;
+  background-position: 0 0, center, center, center;
 }
 
 /* =================================
@@ -42,7 +43,7 @@
   z-index: -2;
   inset: -8px;
   background: url('/hospital-interior.svg') center 53% / cover no-repeat;
-  filter: blur(1.5px);
+  filter: blur(0.8px) saturate(1.3) contrast(1.08);
   transform: scale(1.02);
 }
 
@@ -52,8 +53,8 @@
   z-index: -1;
   inset: 0;
   background:
-    radial-gradient(circle at 87% 20%, rgba(255, 255, 255, 0.74), transparent 3px) 0 0 / 34px 34px,
-    linear-gradient(90deg, rgba(244, 252, 253, 0.97) 0%, rgba(241, 251, 252, 0.91) 39%, rgba(226, 246, 249, 0.43) 75%, rgba(206, 237, 242, 0.34) 100%);
+    radial-gradient(circle at 87% 20%, rgba(255, 255, 255, 0.55), transparent 2px) 0 0 / 38px 38px,
+    linear-gradient(90deg, rgba(239, 249, 252, 0.78) 0%, rgba(237, 248, 251, 0.62) 37%, rgba(224, 244, 248, 0.18) 68%, rgba(202, 235, 242, 0.06) 100%);
 }
 
 .hero-left {
@@ -295,8 +296,18 @@
 ================================= */
 
 .speciality {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 35px 0 10px;
+  border: 1px solid #dcebf2;
+  border-radius: 24px;
+  background:
+    url('/medical-pattern.svg') right 42% / 330px 280px no-repeat,
+    linear-gradient(125deg, #e8f4fa 0%, #f6fbfe 52%, #e7f5f8 100%);
+  box-shadow: 0 12px 32px rgba(40, 100, 128, 0.07);
   text-align: center;
-  padding: 70px 0 55px;
+  padding: 62px 20px 55px;
 }
 
 /* Same heading design as Share Your Experience */
@@ -309,9 +320,9 @@
 
   background: linear-gradient(
     90deg,
-    #0047AB 0%,
-    #00C6FF 50%,
-    #7B2FF7 100%
+    #176f9a 0%,
+    #148eaa 52%,
+    #16a1a0 100%
   );
 
   -webkit-background-clip: text;
@@ -321,7 +332,7 @@
 }
 
 .speciality > p {
-  color: #555;
+  color: #557181;
   font-size: 14px;
   line-height: 1.7;
   margin-bottom: 35px;
@@ -350,7 +361,7 @@
   height: 110px;
   object-fit: contain;
   border-radius: 50%;
-  background: #eaefff;
+  background: #e8f3fa;
   transition: box-shadow 0.3s;
   animation: specialityFloat 2.5s ease-in-out infinite;
 }
@@ -397,7 +408,7 @@
 }
 
 .speciality-item:hover img {
-  box-shadow: 0 5px 18px rgba(95, 111, 255, 0.25);
+  box-shadow: 0 5px 18px rgba(36, 132, 160, 0.2);
 }
 
 /* =================================
@@ -417,9 +428,9 @@
 
   background: linear-gradient(
     90deg,
-    #0047AB 0%,
-    #00C6FF 50%,
-    #7B2FF7 100%
+    #176f9a 0%,
+    #148eaa 52%,
+    #16a1a0 100%
   );
 
   -webkit-background-clip: text;
@@ -429,7 +440,7 @@
 }
 
 .section-heading p {
-  color: #555;
+  color: #557181;
   font-size: 14px;
   line-height: 1.7;
   margin-bottom: 0;
@@ -444,9 +455,9 @@
 
   background: linear-gradient(
     90deg,
-    #0047AB 0%,
-    #00C6FF 50%,
-    #7B2FF7 100%
+    #176f9a 0%,
+    #148eaa 52%,
+    #16a1a0 100%
   );
 
   -webkit-background-clip: text;
@@ -460,7 +471,14 @@
 ================================= */
 
 .top-doctors {
-  padding: 45px 0 65px;
+  margin: 28px 0 0;
+  padding: 48px 22px 62px;
+  border: 1px solid #deebf2;
+  border-radius: 24px;
+  background:
+    linear-gradient(125deg, rgba(225, 243, 249, 0.78), rgba(235, 247, 251, 0.86)),
+    url('/hospital-interior.svg') center 54% / cover no-repeat;
+  box-shadow: 0 12px 32px rgba(40, 100, 128, 0.06);
   text-align: center;
 }
 
@@ -471,8 +489,8 @@
 }
 
 .top-doctor-card {
-  border: 1px solid #d6dce8;
-  border-radius: 13px;
+  border: 1px solid rgba(198, 218, 228, 0.9);
+  border-radius: 17px;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
@@ -490,7 +508,7 @@
   height: 235px;
   object-fit: cover;
   object-position: top;
-  background: #eaf0ff;
+  background: #eaf4f9;
   display: block;
 }
 
@@ -524,21 +542,37 @@
 .top-doctor-review-summary {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 8px;
-  color: #b57b1c;
-  font-size: 12px;
+  margin: 2px 0 9px;
+  color: #315568;
+  font-size: 11px;
 }
 
-.top-doctor-review-summary > span {
-  color: #e6a832;
+.doctor-rating-stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #d3dde2;
   font-size: 15px;
   line-height: 1;
 }
 
+.doctor-rating-stars .is-filled {
+  color: #e9a82d;
+}
+
+.doctor-rating-stars .is-half {
+  background: linear-gradient(90deg, #e9a82d 50%, #d3dde2 50%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.doctor-rating-stars .is-empty {
+  color: #d3dde2;
+}
+
 .top-doctor-review-summary strong {
-  color: #315568;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .top-doctor-review-summary small {
@@ -560,8 +594,8 @@
   padding: 12px 35px;
   border: none;
   border-radius: 30px;
-  background: #eef1ff;
-  color: #263eaf;
+  background: #e5f3f6;
+  color: #176f86;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -569,7 +603,7 @@
 }
 
 .more-doctors-button:hover {
-  background: #5f6fff;
+  background: #148d99;
   color: white;
   transform: translateY(-3px);
 }
@@ -674,7 +708,8 @@
 }
 
 .review-field input,
-.review-field textarea {
+.review-field textarea,
+.review-field select {
   width: 100%;
   padding: 13px 15px;
 
@@ -691,9 +726,10 @@
 }
 
 .review-field input:focus,
-.review-field textarea:focus {
-  border-color: #5f6fff;
-  box-shadow: 0 0 0 3px rgba(95, 111, 255, 0.1);
+.review-field textarea:focus,
+.review-field select:focus {
+  border-color: #279eaa;
+  box-shadow: 0 0 0 3px rgba(39, 158, 170, 0.12);
 }
 
 .review-field textarea {
@@ -742,7 +778,7 @@
   border: none;
   border-radius: 30px;
 
-  background: #5268ed;
+  background: linear-gradient(110deg, #108c9a, #207fb1);
   color: white;
 
   font-size: 15px;
@@ -753,7 +789,7 @@
 }
 
 .review-submit:hover {
-  background: #3549c5;
+  background: linear-gradient(110deg, #08727d, #176b9a);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(53, 73, 197, 0.2);
 }
@@ -770,50 +806,6 @@
   font-size: 13px;
   text-align: center;
   margin-top: 10px;
-}
-
-.saved-reviews {
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  max-width: 500px;
-  margin: 20px auto 0;
-}
-
-.saved-reviews h3 {
-  margin: 0;
-  color: #263247;
-  font-size: 16px;
-}
-
-.saved-review-card {
-  padding: 12px 14px;
-  border: 1px solid #dfe5f0;
-  border-radius: 10px;
-  background: #fff;
-  text-align: left;
-}
-
-.saved-review-card div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.saved-review-card div span {
-  color: #f4a51c;
-  letter-spacing: 1px;
-}
-
-.saved-review-card p {
-  margin: 8px 0;
-  color: #555;
-  font-size: 13px;
-}
-
-.saved-review-card time {
-  color: #888;
-  font-size: 12px;
 }
 
 /* =================================
@@ -938,8 +930,8 @@
 
   .hero::after {
     background:
-      radial-gradient(circle at 87% 20%, rgba(255, 255, 255, 0.74), transparent 3px) 0 0 / 34px 34px,
-      linear-gradient(180deg, rgba(244, 252, 253, 0.96) 0%, rgba(241, 251, 252, 0.88) 54%, rgba(206, 237, 242, 0.38) 100%);
+      radial-gradient(circle at 87% 20%, rgba(255, 255, 255, 0.55), transparent 2px) 0 0 / 38px 38px,
+      linear-gradient(180deg, rgba(239, 249, 252, 0.8) 0%, rgba(237, 248, 251, 0.68) 53%, rgba(202, 235, 242, 0.12) 100%);
   }
 
   .hero-description p {
@@ -1002,7 +994,9 @@
   /* Speciality */
 
   .speciality {
-    padding: 45px 0;
+    margin: 28px 0 8px;
+    padding: 45px 12px;
+    border-radius: 19px;
   }
 
   .speciality-list {
@@ -1028,6 +1022,12 @@
   .top-doctors-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
+  }
+
+  .top-doctors {
+    margin-top: 20px;
+    padding: 35px 12px 46px;
+    border-radius: 19px;
   }
 
   .top-doctor-image {
@@ -1203,7 +1203,10 @@
 
 .appointment-review-layout {
   flex-direction: row-reverse;
-  background: linear-gradient(135deg, #eaf4ff, #f5faff);
+  background:
+    url('/medical-pattern.svg') left 48% / 390px 330px no-repeat,
+    linear-gradient(135deg, #e2f2f8, #f1f9fc 58%, #e5f4f7);
+  border: 1px solid #d8ebf0;
   border-radius: 24px;
   padding: 45px;
   box-sizing: border-box;

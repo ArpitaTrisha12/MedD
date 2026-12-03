@@ -18,6 +18,10 @@ const reviewSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
+    doctor: {
+      type: String,
+      ref: 'Doctor',
+    },
     rating: {
       type: Number,
       required: true,
@@ -35,6 +39,7 @@ const reviewSchema = new mongoose.Schema(
 )
 
 reviewSchema.index({ patient: 1, createdAt: -1 })
+reviewSchema.index({ doctor: 1, createdAt: -1 })
 
 const Review = mongoose.model('Review', reviewSchema)
 

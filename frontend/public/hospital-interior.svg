@@ -57,5 +57,5 @@
   <path fill="#A6D7DC" d="M1520 377c-34 20-38 57-26 74 20 0 44-14 48-39 2-13-6-25-22-35Z"/>
   <path fill="#82BFC7" d="M1526 432c-11-25-3-48 18-63 5 28-2 47-18 63Z"/>
   <path stroke="#B6DDE2" stroke-width="3" d="m0 554 1600 34M0 627l1600 14M177 481 0 700m479-219L265 700m431-219L584 700m422-219 214 219m-58-219 326 219"/>
-  <path fill="#BDE3E8" fill-opacity=".7" d="M0 0h1600v700H0z"/>
+  <path fill="#BDE3E8" fill-opacity=".24" d="M0 0h1600v700H0z"/>
 </svg>
