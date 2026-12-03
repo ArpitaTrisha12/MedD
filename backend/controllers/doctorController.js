@@ -31,6 +31,32 @@ export const getDoctors = async (_req, res, next) => {
   }
 }
 
+export const searchDoctors = async (req, res, next) => {
+  try {
+    const query = typeof req.query.q === 'string' ? req.query.q.trim() : ''
+    if (query.length < 2 || query.length > 80) {
+      return res.status(400).json({
+        message: 'Search text must contain between 2 and 80 characters.',
+      })
+    }
+
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const doctors = await Doctor.find({
+      $or: ['name', 'speciality', 'division'].map((field) => ({
+        [field]: { $regex: escapedQuery, $options: 'i' },
+      })),
+    })
+      .select('_id name image speciality division')
+      .sort({ order: 1 })
+      .limit(8)
+      .lean()
+
+    res.json(doctors)
+  } catch (error) {
+    next(error)
+  }
+}
+
 export const getDoctorById = async (req, res, next) => {
   try {
     const doctor = await Doctor.findById(req.params.id)

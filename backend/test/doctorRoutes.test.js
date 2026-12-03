@@ -68,7 +68,7 @@ test('featured doctors are limited to five public fields', async () => {
   }
 })
 
-test('the full doctors endpoint rejects unauthenticated requests', async () => {
+test('doctor list and search endpoints reject unauthenticated requests', async () => {
   const app = express()
   app.use('/api/doctors', doctorRoutes)
 
@@ -77,12 +77,17 @@ test('the full doctors endpoint rejects unauthenticated requests', async () => {
 
   try {
     const { port } = server.address()
-    const response = await fetch(`http://127.0.0.1:${port}/api/doctors`)
+    const responses = await Promise.all([
+      fetch(`http://127.0.0.1:${port}/api/doctors`),
+      fetch(`http://127.0.0.1:${port}/api/doctors/search?q=cardiology`),
+    ])
 
-    assert.equal(response.status, 401)
-    assert.deepEqual(await response.json(), {
-      message: 'Authentication is required.',
-    })
+    for (const response of responses) {
+      assert.equal(response.status, 401)
+      assert.deepEqual(await response.json(), {
+        message: 'Authentication is required.',
+      })
+    }
   } finally {
     await new Promise((resolve, reject) => {
       server.close((error) => error ? reject(error) : resolve())

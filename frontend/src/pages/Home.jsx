@@ -5,7 +5,57 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import useAuth from '../context/useAuth'
 import useDoctors from '../hooks/useDoctors'
 import { createReview, fetchReviews } from '../services/reviewApi'
+import { fetchHomepageStats } from '../services/homepageApi'
 import './Home.css'
+
+const statisticItems = [
+  { key: 'doctors', label: 'Registered Doctors', detail: 'Trusted specialists' },
+  { key: 'patients', label: 'Total Patients', detail: 'People cared for' },
+  { key: 'users', label: 'Registered Users', detail: 'Across MedD' },
+  { key: 'completedAppointments', label: 'Completed Appointments', detail: 'Successful visits' },
+]
+
+const featureItems = [
+  {
+    icon: 'shield',
+    title: 'Trusted & Secure',
+    description: 'Your medical information is protected.',
+  },
+  {
+    icon: 'support',
+    title: '24/7 Support',
+    description: 'Assistance when you need it.',
+  },
+  {
+    icon: 'calendar',
+    title: 'Easy Appointment',
+    description: 'Book appointments easily.',
+  },
+  {
+    icon: 'payment',
+    title: 'Multiple Payments',
+    description: 'Support for available payment methods.',
+  },
+]
+
+const HealthcareIcon = ({ name }) => {
+  const paths = {
+    doctors: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M20 8v6m-3-3h6" /></>,
+    patients: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6m-3-3h6" /></>,
+    users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M16 3.2a4 4 0 0 1 0 7.6M22 21v-2a4 4 0 0 0-3-3.87" /></>,
+    completedAppointments: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18m-13 5 2 2 4-4" /></>,
+    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" /><path d="m9 12 2 2 4-4" /></>,
+    support: <><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><path d="M4 13h3v6H6a2 2 0 0 1-2-2v-4Zm16 0h-3v6h1a2 2 0 0 0 2-2v-4Zm-8 8h2" /></>,
+    calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01" /></>,
+    payment: <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20m-16 5h4" /></>,
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {paths[name]}
+    </svg>
+  )
+}
 
 const Home = () => {
   const navigate = useNavigate()
@@ -21,6 +71,22 @@ const Home = () => {
   })
   const [reviews, setReviews] = useState([])
   const [reviewMessage, setReviewMessage] = useState('')
+  const [homepageStats, setHomepageStats] = useState(null)
+  const [statsError, setStatsError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchHomepageStats(controller.signal)
+      .then(setHomepageStats)
+      .catch((requestError) => {
+        if (controller.signal.aborted) return
+        setStatsError(
+          requestError.response?.data?.message ||
+          'Homepage statistics are temporarily unavailable.',
+        )
+      })
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -89,6 +155,7 @@ const Home = () => {
       <section className="hero">
 
         <div className="hero-left">
+          <span className="hero-eyebrow">YOUR HEALTH, OUR PRIORITY</span>
           <h1>
             Find the Best Doctors
             <br />
@@ -96,8 +163,6 @@ const Home = () => {
           </h1>
 
           <div className="hero-description">
-            <img src={assets.group_profiles} alt="Our medical team" />
-
             <p>
               Find qualified doctors across Bangladesh and book appointments
               according to your needs and preferred schedule.
@@ -114,9 +179,29 @@ const Home = () => {
         </div>
 
         <div className="hero-right">
-          <img src={assets.header_img} alt="MedD medical team" />
+          <img src={assets.header_img} alt="MedD healthcare professionals" />
         </div>
 
+      </section>
+
+      <section className="home-statistics" aria-label="MedD healthcare statistics">
+        {statisticItems.map((item) => (
+          <article className="home-stat-card" key={item.key}>
+            <span className="home-stat-icon">
+              <HealthcareIcon name={item.key} />
+            </span>
+            <div className="home-stat-copy">
+              <strong>
+                {homepageStats
+                  ? Number(homepageStats[item.key]).toLocaleString()
+                  : statsError ? '—' : '...'}
+              </strong>
+              <h2>{item.label}</h2>
+              <p>{item.detail}</p>
+            </div>
+          </article>
+        ))}
+        {statsError && <p className="stats-error" role="status">{statsError}</p>}
       </section>
 
       {/* Speciality Section */}
@@ -374,6 +459,20 @@ const Home = () => {
 
         </div>
 
+      </section>
+
+      <section className="home-features" aria-label="Why choose MedD">
+        {featureItems.map((item) => (
+          <article className="home-feature" key={item.title}>
+            <span className="home-feature-icon">
+              <HealthcareIcon name={item.icon} />
+            </span>
+            <div>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))}
       </section>
 
       {/* Footer */}

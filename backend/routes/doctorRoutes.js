@@ -3,6 +3,7 @@ import {
   getDoctorById,
   getDoctors,
   getFeaturedDoctors,
+  searchDoctors,
   createDoctor,
   updateDoctor,
   deleteDoctor,
@@ -12,6 +13,7 @@ import { requireAuth, requireRole } from '../middleware/authMiddleware.js'
 const router = Router()
 
 router.get('/featured', getFeaturedDoctors)
+router.get('/search', requireAuth, searchDoctors)
 router.get('/', requireAuth, getDoctors)
 router.get('/:id', requireAuth, getDoctorById)
 router.post('/', requireAuth, requireRole('Admin'), createDoctor)

@@ -2,11 +2,39 @@ import Appointment from '../models/Appointment.js'
 import Doctor from '../models/Doctor.js'
 import Patient from '../models/Patient.js'
 import Admin from '../models/Admin.js'
+import DoctorAccount from '../models/DoctorAccount.js'
 import Payment from '../models/Payment.js'
 
 const isUpcoming = (appointment) =>
   appointment.status !== 'Cancelled' &&
   appointment.status !== 'Completed'
+
+export const getHomepageStats = async (_req, res, next) => {
+  try {
+    const [doctors, patients, patientEmails, doctorEmails, adminEmails, completedAppointments] =
+      await Promise.all([
+        Doctor.countDocuments(),
+        Patient.countDocuments(),
+        Patient.distinct('email'),
+        DoctorAccount.distinct('email'),
+        Admin.distinct('email'),
+        Appointment.countDocuments({ status: 'Completed' }),
+      ])
+    const registeredEmails = new Set(
+      [...patientEmails, ...doctorEmails, ...adminEmails]
+        .map((email) => email.toLowerCase()),
+    )
+
+    res.json({
+      doctors,
+      patients,
+      users: registeredEmails.size,
+      completedAppointments,
+    })
+  } catch (error) {
+    next(error)
+  }
+}
 
 export const getDashboard = async (req, res, next) => {
   try {

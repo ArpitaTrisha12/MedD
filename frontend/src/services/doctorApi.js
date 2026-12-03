@@ -19,6 +19,19 @@ export const fetchDoctors = async (signal) => {
   return data
 }
 
+export const searchDoctors = async (query, signal) => {
+  const { data } = await doctorClient.get('/api/doctors/search', {
+    params: { q: query },
+    signal,
+  })
+
+  if (!Array.isArray(data)) {
+    throw new Error('The doctor search API returned an invalid response.')
+  }
+
+  return data
+}
+
 export const fetchFeaturedDoctors = async (signal) => {
   const { data } = await doctorClient.get('/api/doctors/featured', { signal })
 
