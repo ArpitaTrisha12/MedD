@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth'
+import { doctorImages } from '../assets/assets'
 import { fetchProfile } from '../services/authApi'
 import './MyProfile.css'
 
@@ -26,15 +27,19 @@ const MyProfile = () => {
   if (error) return <p className="my-profile-page" role="alert">{error}</p>
 
   const name = profile?.name || user.name || 'User'
+  const profileImage = profile?.image || user?.image || ''
+  const displayedProfileImage = user.role === 'Doctor'
+    ? doctorImages[profileImage] || profileImage
+    : profileImage
 
   return (
     <div className="my-profile-page">
       <div className="my-profile-card">
         <div className="my-profile-heading">
-          {profile?.image || user?.image ? (
+          {displayedProfileImage ? (
             <img
               className="profile-avatar"
-              src={profile?.image || user.image}
+              src={displayedProfileImage}
               alt={`${name} profile`}
             />
           ) : (

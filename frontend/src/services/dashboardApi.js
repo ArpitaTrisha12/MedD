@@ -13,3 +13,11 @@ export const fetchDashboard = async (signal) => {
   const { data } = await dashboardClient.get('/api/dashboard', { signal })
   return data
 }
+
+export const fetchDoctorPatientRecord = async (patientId, signal) => {
+  const { data } = await dashboardClient.get(
+    `/api/dashboard/patients/${encodeURIComponent(patientId)}`,
+    { signal },
+  )
+  return data
+}

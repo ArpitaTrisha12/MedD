@@ -10,6 +10,9 @@ const Navbar = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const { user, status, logout } = useAuth()
+  const profileImage = user?.role === 'Doctor'
+    ? doctorImages[user.image] || user.image
+    : user?.image || assets.profile_pic
 
   const [showMenu, setShowMenu] = useState(false)
   const [logoutError, setLogoutError] = useState('')
@@ -269,7 +272,7 @@ const Navbar = () => {
                 >
                   <img
                     className="navbar-profile-image"
-                    src={user?.image || assets.profile_pic}
+                    src={profileImage}
                     alt=""
                   />
                   <span className="profile-arrow">▼</span>

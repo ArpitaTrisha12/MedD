@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth'
-import { fetchDashboard } from '../services/dashboardApi'
+import { fetchDashboard, fetchDoctorPatientRecord } from '../services/dashboardApi'
 import { confirmAppointment as confirmAppointmentRequest } from '../services/appointmentApi'
 import { fetchDoctors, fetchDoctorById, updateDoctor, deleteDoctor, createDoctor } from '../services/doctorApi'
 import { deleteReview, fetchReviews } from '../services/reviewApi'
@@ -75,6 +75,7 @@ const Dashboard = () => {
   const [prescriptions, setPrescriptions] = useState([])
   const [reports, setReports] = useState([])
   const [selectedPatientId, setSelectedPatientId] = useState('')
+  const [patientRecord, setPatientRecord] = useState(null)
   const [prescriptionForm, setPrescriptionForm] = useState({
     patientId: '',
     diagnosis: '',
@@ -282,17 +283,24 @@ const Dashboard = () => {
     }
   }
 
-  const loadPatientReports = async (patientId) => {
+  const loadPatientRecords = async (patientId) => {
     setSelectedPatientId(patientId)
+    setPatientRecord(null)
+    setReports([])
     if (!patientId) {
-      setReports([])
       return
     }
     try {
-      setReports(await fetchDoctorPatientReports(patientId))
+      const [record, patientReports] = await Promise.all([
+        fetchDoctorPatientRecord(patientId),
+        fetchDoctorPatientReports(patientId),
+      ])
+      setPatientRecord(record)
+      setReports(patientReports)
     } catch (requestError) {
+      setPatientRecord(null)
       setReports([])
-      setNotice(requestError.response?.data?.message || 'Unable to access patient reports.')
+      setNotice(requestError.response?.data?.message || 'Unable to access patient records.')
     }
   }
 
@@ -453,15 +461,27 @@ const Dashboard = () => {
 
           <section className="dashboard-section">
             <h2>Patient Health Reports</h2>
-            <select value={selectedPatientId} onChange={(event) => loadPatientReports(event.target.value)}>
+            <select value={selectedPatientId} onChange={(event) => loadPatientRecords(event.target.value)}>
               <option value="">Select patient</option>
-              {[...(new Map((dashboard.recentAppointments || [])
-                .filter((appointment) => appointment.patient)
-                .map((appointment) => [appointment.patient._id, appointment.patient]))).values()]
-                .map((patient) => (
+              {(dashboard.patients || []).map((patient) => (
                   <option key={patient._id} value={patient._id}>{patient.fullName}</option>
-                ))}
+              ))}
             </select>
+            {patientRecord && (
+              <div className="patient-record-details">
+                <h3>{patientRecord.patient.fullName}</h3>
+                <p>Email: {patientRecord.patient.email}</p>
+                {patientRecord.patient.phone && <p>Phone: {patientRecord.patient.phone}</p>}
+                {(patientRecord.patient.age != null || patientRecord.patient.gender) && (
+                  <p>
+                    {patientRecord.patient.age != null && `Age: ${patientRecord.patient.age}`}
+                    {patientRecord.patient.age != null && patientRecord.patient.gender && ' • '}
+                    {patientRecord.patient.gender && `Gender: ${patientRecord.patient.gender}`}
+                  </p>
+                )}
+                {patientRecord.patient.address && <p>Address: {patientRecord.patient.address}</p>}
+              </div>
+            )}
             {reports.map((report) => (
               <div className="medical-record-row" key={report._id}>
                 <div>

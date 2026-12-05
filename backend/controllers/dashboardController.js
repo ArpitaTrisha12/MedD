@@ -85,6 +85,11 @@ export const getDashboard = async (req, res, next) => {
           pendingAppointments: appointments.filter((item) => item.status === 'Pending').length,
         },
         doctorId: req.user.doctorId || null,
+        patients: [...new Map(
+          appointments
+            .filter((item) => item.patient && item.status !== 'Cancelled')
+            .map((item) => [String(item.patient._id), item.patient]),
+        ).values()],
         recentAppointments: recentAppointments.map((item) => ({
           ...item,
           paymentStatus: paidAppointmentIds.has(String(item._id)) ? 'Paid' : 'Unpaid',
@@ -111,6 +116,43 @@ export const getDashboard = async (req, res, next) => {
       },
       recentDoctors: await Doctor.find().sort({ order: 1 }).limit(5).lean(),
     })
+  } catch (error) {
+    next(error)
+  }
+}
+
+export const getDoctorPatientRecord = async (req, res, next) => {
+  try {
+    if (!req.user.doctorId) {
+      return res.status(403).json({
+        message: 'This doctor account is not linked to a doctor profile.',
+      })
+    }
+
+    const patientId = req.params.patientId
+    const relationship = await Appointment.findOne({
+      patient: patientId,
+      doctor: req.user.doctorId,
+      status: { $ne: 'Cancelled' },
+    })
+      .select('_id')
+      .lean()
+
+    if (!relationship) {
+      return res.status(403).json({
+        message: 'You can only access records for a patient with an existing appointment.',
+      })
+    }
+
+    const patient = await Patient.findById(patientId)
+      .select('_id fullName email phone age gender address')
+      .lean()
+
+    if (!patient) {
+      return res.status(404).json({ message: 'Patient not found.' })
+    }
+
+    res.json({ patient })
   } catch (error) {
     next(error)
   }

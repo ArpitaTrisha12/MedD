@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import Patient from '../models/Patient.js'
 import DoctorAccount from '../models/DoctorAccount.js'
 import Admin from '../models/Admin.js'
+import Doctor from '../models/Doctor.js'
 import { authCookieName, getJwtSecret } from '../config/auth.js'
 import { recordAudit } from '../services/auditLogService.js'
 
@@ -15,22 +16,33 @@ const cookieOptions = () => ({
   maxAge: sessionDurationMs,
 })
 
-const toPublicUser = (account, role) => ({
-  id: account._id.toString(),
-  name: account.fullName,
-  email: account.email,
-  role,
-  doctorId: account.doctorId || '',
-  phone: account.phone || '',
-  age: account.age ?? '',
-  gender: account.gender || '',
-  address: account.address || '',
-  qualification: account.qualification || '',
-  speciality: account.speciality || '',
-  experience: account.experience ?? '',
-  fee: account.fee ?? '',
-  image: account.image || '',
-})
+const toPublicUser = async (account, role) => {
+  let image = account.image || ''
+  if (role === 'Doctor') {
+    const doctor = await Doctor.findById(account.doctorId).select('image').lean()
+    if (!doctor?.image) {
+      throw new Error('The linked Doctor profile is missing its profile image.')
+    }
+    image = doctor.image
+  }
+
+  return {
+    id: account._id.toString(),
+    name: account.fullName,
+    email: account.email,
+    role,
+    doctorId: account.doctorId || '',
+    phone: account.phone || '',
+    age: account.age ?? '',
+    gender: account.gender || '',
+    address: account.address || '',
+    qualification: account.qualification || '',
+    speciality: account.speciality || '',
+    experience: account.experience ?? '',
+    fee: account.fee ?? '',
+    image,
+  }
+}
 
 const setSessionCookie = (res, account, role) => {
   const token = jwt.sign(
@@ -75,7 +87,7 @@ export const registerPatient = async (req, res, next) => {
       operationType: 'CREATE',
     })
 
-    res.status(201).json({ user: toPublicUser(patient, 'Patient') })
+    res.status(201).json({ user: await toPublicUser(patient, 'Patient') })
   } catch (error) {
     if (error.code === 11000) {
       return res.status(409).json({ message: 'Unable to create an account with those details.' })
@@ -124,8 +136,9 @@ export const login = async (req, res, next) => {
       return res.status(401).json({ message: 'Incorrect password.' })
     }
 
+    const user = await toPublicUser(account, role)
     setSessionCookie(res, account, role)
-    res.json({ user: toPublicUser(account, role) })
+    res.json({ user })
   } catch (error) {
     next(error)
   }
@@ -149,12 +162,20 @@ export const logout = (_req, res) => {
   res.status(204).end()
 }
 
-export const getCurrentUser = (req, res) => {
-  res.json({ user: toPublicUser(req.user, req.accountRole) })
+export const getCurrentUser = async (req, res, next) => {
+  try {
+    res.json({ user: await toPublicUser(req.user, req.accountRole) })
+  } catch (error) {
+    next(error)
+  }
 }
 
-export const getProfile = (req, res) => {
-  res.json({ user: toPublicUser(req.user, req.accountRole) })
+export const getProfile = async (req, res, next) => {
+  try {
+    res.json({ user: await toPublicUser(req.user, req.accountRole) })
+  } catch (error) {
+    next(error)
+  }
 }
 
 export const updateProfile = async (req, res, next) => {
@@ -224,7 +245,7 @@ export const updateProfile = async (req, res, next) => {
       })
     }
 
-    res.json({ user: toPublicUser(account, req.accountRole) })
+    res.json({ user: await toPublicUser(account, req.accountRole) })
   } catch (error) {
     next(error)
   }

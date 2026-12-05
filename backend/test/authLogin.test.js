@@ -4,6 +4,7 @@ import mongoose from 'mongoose'
 import { after, before, test } from 'node:test'
 import app from '../app.js'
 import Admin from '../models/Admin.js'
+import Doctor from '../models/Doctor.js'
 import DoctorAccount from '../models/DoctorAccount.js'
 import Patient from '../models/Patient.js'
 
@@ -12,6 +13,7 @@ process.env.JWT_SECRET = 'auth-login-test-secret-with-at-least-32-characters'
 
 const testPassword = 'temporary-test-password'
 const accounts = new Map()
+const originalDoctorFindById = Doctor.findById
 const roleModels = new Map([
   ['Patient', Patient],
   ['Doctor', DoctorAccount],
@@ -28,6 +30,10 @@ before(async () => {
       email: `${role.toLowerCase()}@example.test`,
       passwordHash: await bcrypt.hash(testPassword, 4),
       isActive: true,
+      ...(role === 'Doctor' && {
+        doctorId: 'doctor-profile-test',
+        image: 'unrelated-account-image.png',
+      }),
     })
 
     Model.findOne = (filter) => ({
@@ -43,6 +49,15 @@ before(async () => {
         : null),
     })
   }
+
+  Doctor.findById = (id) => ({
+    select(selection) {
+      assert.equal(String(id), 'doctor-profile-test')
+      assert.equal(selection, 'image')
+      return this
+    },
+    lean: async () => ({ _id: 'doctor-profile-test', image: '/src/assets/doc1.png' }),
+  })
 
   server = app.listen(0, '127.0.0.1')
   await new Promise((resolve) => server.once('listening', resolve))
@@ -61,6 +76,7 @@ after(async () => {
   } else {
     process.env.JWT_SECRET = originalJwtSecret
   }
+  Doctor.findById = originalDoctorFindById
 })
 
 for (const [role, path] of [
@@ -84,6 +100,9 @@ for (const [role, path] of [
     assert.equal(response.status, 200)
     assert.equal(payload.user.role, role)
     assert.equal(payload.user.email, account.email)
+    if (role === 'Doctor') {
+      assert.equal(payload.user.image, '/src/assets/doc1.png')
+    }
     assert.ok(cookie)
 
     const currentUserResponse = await fetch(`${baseUrl}/api/auth/me`, {
@@ -93,6 +112,18 @@ for (const [role, path] of [
     assert.equal(currentUserResponse.status, 200)
     assert.equal(currentUserPayload.user.role, role)
     assert.equal(currentUserPayload.user.id, String(account._id))
+    if (role === 'Doctor') {
+      assert.equal(currentUserPayload.user.image, '/src/assets/doc1.png')
+    }
+
+    const profileResponse = await fetch(`${baseUrl}/api/auth/profile`, {
+      headers: { cookie },
+    })
+    const profilePayload = await profileResponse.json()
+    assert.equal(profileResponse.status, 200)
+    if (role === 'Doctor') {
+      assert.equal(profilePayload.user.image, '/src/assets/doc1.png')
+    }
   })
 }
 
