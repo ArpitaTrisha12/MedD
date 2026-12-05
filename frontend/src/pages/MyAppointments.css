@@ -88,8 +88,8 @@
   width: fit-content;
   padding: 5px 8px;
   border-radius: 999px;
-  background: #eef1ff;
-  color: #4657e8 !important;
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark) !important;
   font-size: 12px !important;
 }
 
@@ -124,10 +124,10 @@
 .payment-history {
   margin: 0 0 30px;
   padding: 22px;
-  border: 1px solid #c8dce8;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 16px;
-  background: linear-gradient(145deg, #fff, #f5f9fc);
-  box-shadow: 0 10px 28px rgba(23, 59, 87, 0.07);
+  background: linear-gradient(145deg, #fff, var(--medd-mint-soft));
+  box-shadow: 0 10px 28px rgba(18, 86, 83, 0.07);
 }
 
 .payment-history-heading {
@@ -138,7 +138,7 @@
 }
 
 .payment-history-heading span {
-  color: #0f8179;
+  color: var(--medd-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -146,7 +146,7 @@
 
 .payment-history-heading h2 {
   margin: 5px 0 0;
-  color: #173b57;
+  color: var(--medd-ink);
   font-size: 20px;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .payment-history-reference strong {
-  color: #0f8179;
+  color: var(--medd-primary);
 }
 
 .payment-history-item .payment-history-demo-badge {
@@ -203,7 +203,7 @@
   padding: 4px 7px;
   border-radius: 999px;
   background: #d4f0eb;
-  color: #0f7069;
+  color: var(--medd-primary-dark);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -242,7 +242,7 @@
   padding: 8px 11px;
   border: 0;
   border-radius: 7px;
-  background: linear-gradient(110deg, #173b57, #0f9d91);
+  background: linear-gradient(110deg, var(--medd-primary-dark), var(--medd-accent));
   color: #fff;
   cursor: pointer;
   font-size: 12px;
@@ -251,7 +251,7 @@
 
 .payment-history-actions button:hover {
   filter: brightness(1.05);
-  box-shadow: 0 5px 12px rgba(15, 157, 145, 0.18);
+  box-shadow: 0 5px 12px rgba(38, 145, 138, 0.18);
 }
 
 .payment-history-actions button:disabled,
@@ -274,7 +274,7 @@
   padding: 9px 12px;
   border: 0;
   border-radius: 7px;
-  background: #5f6fff;
+  background: var(--medd-primary);
   color: #fff;
   cursor: pointer;
 }
@@ -304,7 +304,7 @@
 }
 
 .reschedule-times button.selected {
-  background: #2f9e75;
+  background: var(--medd-primary-dark);
 }
 
 @media (max-width: 850px) {

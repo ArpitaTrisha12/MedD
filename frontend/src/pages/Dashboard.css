@@ -1,9 +1,9 @@
 .dashboard-page {
-  --dashboard-ink: #17324d;
+  --dashboard-ink: var(--medd-ink);
   --dashboard-muted: #687f93;
-  --dashboard-blue: #2879c7;
-  --dashboard-blue-dark: #1d5e9f;
-  --dashboard-line: #e2edf4;
+  --dashboard-blue: var(--medd-accent);
+  --dashboard-blue-dark: var(--medd-primary-dark);
+  --dashboard-line: var(--medd-mint-border);
   --dashboard-surface: #fff;
   width: 100%;
   max-width: 1280px;
@@ -19,7 +19,7 @@
 
 .dashboard-heading h1 {
   margin: 0 0 7px;
-  color: #153451;
+  color: var(--medd-ink);
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -69,7 +69,7 @@
   border: 1px solid var(--dashboard-line);
   border-radius: 16px;
   background: var(--dashboard-surface);
-  box-shadow: 0 5px 18px rgba(27, 73, 110, 0.045);
+  box-shadow: 0 5px 18px rgba(18, 86, 83, 0.045);
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
@@ -85,8 +85,8 @@
 
 .dashboard-summary-card:hover {
   transform: translateY(-3px);
-  border-color: #c9deed;
-  box-shadow: 0 12px 26px rgba(27, 73, 110, 0.09);
+  border-color: var(--medd-mint-border);
+  box-shadow: 0 12px 26px rgba(18, 86, 83, 0.09);
 }
 
 .dashboard-summary-card span {
@@ -109,12 +109,12 @@
   border: 1px solid var(--dashboard-line);
   border-radius: 17px;
   background: var(--dashboard-surface);
-  box-shadow: 0 7px 22px rgba(27, 73, 110, 0.045);
+  box-shadow: 0 7px 22px rgba(18, 86, 83, 0.045);
 }
 
 .dashboard-section h2 {
   margin: 0 0 20px;
-  color: #193b58;
+  color: var(--medd-ink);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -122,7 +122,7 @@
 
 .dashboard-section h3 {
   margin: 4px 0 2px;
-  color: #214766;
+  color: var(--medd-ink);
   font-size: 16px;
 }
 
@@ -163,10 +163,10 @@
 .dashboard-appointment-row > .appointment-payment-pending {
   width: fit-content;
   padding: 6px 9px;
-  border: 1px solid #b9dbe6;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 999px;
-  background: #e5f3fa;
-  color: #355769;
+  background: var(--medd-mint);
+  color: var(--medd-ink);
   font-size: 11px;
   font-weight: 700;
 }
@@ -177,8 +177,8 @@
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #eaf3ff;
-  color: #2864a2 !important;
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark) !important;
   font-size: 12px !important;
   font-weight: 700;
   text-transform: capitalize;
@@ -233,15 +233,15 @@
 }
 
 .doctor-profile-notice.unpublished {
-  border-color: #bdd7e5;
-  border-left-color: #173b57;
-  background: #e5f3fa;
-  color: #173b57;
+  border-color: var(--medd-mint-border);
+  border-left-color: var(--medd-primary);
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark);
 }
 
 .doctor-profile-notice.unpublished p,
 .doctor-profile-notice.unpublished span {
-  color: #203746;
+  color: var(--medd-ink);
 }
 
 .day-card-grid {
@@ -273,23 +273,23 @@
 
 .day-card:hover {
   transform: translateY(-2px);
-  border-color: #83b9e4;
-  background: #f0f8ff;
+  border-color: #8bc6c1;
+  background: var(--medd-mint-soft);
 }
 
 .day-card:focus-visible,
 .dashboard-page button:focus-visible,
 .navbar button:focus-visible,
 .navbar a:focus-visible {
-  outline: 3px solid rgba(48, 132, 201, 0.3);
+  outline: 3px solid rgba(38, 145, 138, 0.3);
   outline-offset: 2px;
 }
 
 .day-card.active {
-  border-color: #2e80c5;
-  background: #eaf5ff;
-  color: #1d639f;
-  box-shadow: inset 0 0 0 1px #2e80c5, 0 5px 13px rgba(39, 121, 190, 0.1);
+  border-color: var(--medd-primary);
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark);
+  box-shadow: inset 0 0 0 1px var(--medd-primary), 0 5px 13px rgba(23, 107, 104, 0.1);
 }
 
 .availability-editor label {
@@ -323,9 +323,9 @@
 .dashboard-page input:focus,
 .dashboard-page select:focus,
 .dashboard-page textarea:focus {
-  border-color: #56a0d4;
+  border-color: var(--medd-accent);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(56, 143, 204, 0.13);
+  box-shadow: 0 0 0 3px rgba(38, 145, 138, 0.13);
 }
 
 .dashboard-page input[type="file"] {
@@ -350,7 +350,7 @@
 .dashboard-page button:not(.day-card):hover {
   transform: translateY(-1px);
   background: var(--dashboard-blue-dark);
-  box-shadow: 0 5px 13px rgba(29, 94, 159, 0.18);
+  box-shadow: 0 5px 13px rgba(18, 86, 83, 0.18);
 }
 
 .dashboard-page button.danger,
@@ -416,9 +416,9 @@
 }
 
 .account-toggle.is-off {
-  border: 1px solid #cfe0ee !important;
-  background: #eef6fc !important;
-  color: #376d97 !important;
+  border: 1px solid var(--medd-mint-border) !important;
+  background: var(--medd-mint) !important;
+  color: var(--medd-primary-dark) !important;
 }
 
 .admin-review-row {

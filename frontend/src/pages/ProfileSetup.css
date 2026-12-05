@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: center;
   padding: 30px 15px;
-  background: #f8faff;
+  background: var(--medd-mint-soft);
 }
 
 .profile-setup-form {
@@ -35,8 +35,8 @@
 
 .profile-role {
   padding: 12px;
-  background: #eef0ff;
-  color: #4959e8;
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark);
   border-radius: 7px;
   margin-bottom: 10px;
 }
@@ -60,7 +60,7 @@
 .profile-setup-form input:focus,
 .profile-setup-form select:focus,
 .profile-setup-form textarea:focus {
-  border-color: #5f6fff;
+  border-color: var(--medd-accent);
 }
 
 .profile-setup-form textarea {
@@ -77,7 +77,7 @@
   width: 100%;
   padding: 14px;
   margin-top: 12px;
-  background: #5f6fff;
+  background: var(--medd-primary);
   color: white;
   border: none;
   border-radius: 7px;
@@ -88,7 +88,7 @@
 }
 
 .profile-setup-form button:hover {
-  background: #4959e8;
+  background: var(--medd-primary-dark);
 }
 
 @media (max-width: 480px) {

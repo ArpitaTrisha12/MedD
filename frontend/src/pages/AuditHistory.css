@@ -53,7 +53,7 @@
   padding: 9px 13px;
   border: 0;
   border-radius: 6px;
-  background: #1b7f79;
+  background: var(--medd-primary);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -111,8 +111,8 @@
 }
 
 .audit-operation-update {
-  background: #e8f1ff;
-  color: #245caa;
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark);
 }
 
 .audit-operation-delete {

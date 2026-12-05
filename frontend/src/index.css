@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --medd-primary: #176b68;
+  --medd-primary-dark: #125653;
+  --medd-accent: #26918a;
+  --medd-mint: #ddf1ef;
+  --medd-mint-soft: #eff8f7;
+  --medd-mint-border: #c6e3e0;
+  --medd-ink: #183b42;
+}
+
 /* Global Reset */
 
 * {

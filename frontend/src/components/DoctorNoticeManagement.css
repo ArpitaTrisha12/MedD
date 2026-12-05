@@ -20,13 +20,13 @@
   padding: 18px;
   border: 1px solid #d5e5ee;
   border-radius: 14px;
-  background: linear-gradient(145deg, #f5f9fc, #e5f3fa);
+  background: linear-gradient(145deg, var(--medd-mint-soft), var(--medd-mint));
 }
 
 .doctor-notice-form label {
   display: grid;
   gap: 7px;
-  color: #173b57;
+  color: var(--medd-ink);
   font-size: 13px;
   font-weight: 700;
 }
@@ -40,8 +40,8 @@
 .doctor-notice-form input:focus,
 .doctor-notice-form select:focus,
 .doctor-notice-form textarea:focus {
-  border-color: #0f9d91;
-  box-shadow: 0 0 0 3px rgba(15, 157, 145, 0.14);
+  border-color: var(--medd-accent);
+  box-shadow: 0 0 0 3px rgba(38, 145, 138, 0.14);
 }
 
 .doctor-notice-reason-field {
@@ -64,9 +64,9 @@
 .doctor-notice-management .doctor-notice-row-actions button {
   min-height: 38px;
   padding: 8px 13px;
-  border: 1px solid #0f9d91;
+  border: 1px solid var(--medd-accent);
   border-radius: 9px;
-  background: #0f9d91;
+  background: var(--medd-accent);
   color: #fff;
   font: inherit;
   font-size: 13px;
@@ -78,7 +78,7 @@
 .doctor-notice-management .doctor-notice-form-actions button:hover:not(:disabled),
 .doctor-notice-management .doctor-notice-row-actions button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgba(23, 59, 87, 0.16);
+  box-shadow: 0 5px 12px rgba(18, 86, 83, 0.16);
 }
 
 .doctor-notice-management .doctor-notice-form-actions button:disabled {
@@ -88,9 +88,9 @@
 
 .doctor-notice-management .doctor-notice-row-actions .secondary,
 .doctor-notice-management .doctor-notice-form-actions .secondary {
-  border-color: #bdd7e5;
+  border-color: var(--medd-mint-border);
   background: #fff;
-  color: #173b57;
+  color: var(--medd-ink);
 }
 
 .doctor-notice-management .doctor-notice-row-actions .danger {
@@ -115,7 +115,7 @@
 .doctor-notice-feedback.success {
   border: 1px solid #a9d8d3;
   background: #eaf8f5;
-  color: #176f69;
+  color: var(--medd-primary-dark);
 }
 
 .doctor-notice-list {
@@ -154,7 +154,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 9px;
-  color: #173b57;
+  color: var(--medd-ink);
 }
 
 .doctor-notice-status {
@@ -170,8 +170,8 @@
 }
 
 .doctor-notice-status.draft {
-  background: #e5f3fa;
-  color: #173b57;
+  background: var(--medd-mint);
+  color: var(--medd-ink);
 }
 
 .doctor-notice-row-actions {

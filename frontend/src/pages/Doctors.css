@@ -8,7 +8,7 @@
 
 .doctors-page > h2 {
   font-size: 28px;
-  color: #173b59;
+  color: var(--medd-ink);
   margin-bottom: 10px;
 }
 
@@ -39,7 +39,7 @@
 .doctors-filter h3 {
   font-size: 18px;
   margin-bottom: 10px;
-  color: #173b59;
+  color: var(--medd-ink);
 }
 
 .doctors-filter button {
@@ -56,9 +56,9 @@
 
 .doctors-filter button:hover,
 .doctors-filter button.active {
-  background: #e4f3f5;
-  border-color: #176b70;
-  color: #176b70;
+  background: var(--medd-mint);
+  border-color: var(--medd-primary);
+  color: var(--medd-primary-dark);
   font-weight: 600;
 }
 
@@ -79,7 +79,7 @@
 }
 
 .doctors-topbar > h3 {
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 21px;
   margin: 0;
 }
@@ -105,7 +105,7 @@
   border: 1px solid #d9e7e5;
   border-radius: 8px;
   background: white;
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 14px;
   cursor: pointer;
   outline: none;
@@ -113,8 +113,8 @@
 }
 
 .district-filter select:focus {
-  border-color: #4a9a8d;
-  box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.12);
+  border-color: var(--medd-accent);
+  box-shadow: 0 0 0 3px rgba(38, 145, 138, 0.12);
 }
 
 /* Doctor Grid */
@@ -188,7 +188,7 @@
 
 .doctor-info h3 {
   font-size: 17px;
-  color: #173b59;
+  color: var(--medd-ink);
   margin-bottom: 6px;
 }
 
@@ -210,7 +210,7 @@
   padding: 11px;
   border: none;
   border-radius: 7px;
-  background: #176b70;
+  background: var(--medd-primary);
   color: white;
   cursor: pointer;
   margin-top: 10px;
@@ -220,9 +220,9 @@
 }
 
 .doctor-info button:hover {
-  background: #12575c;
+  background: var(--medd-primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(23, 107, 112, 0.22);
+  box-shadow: 0 4px 12px rgba(18, 86, 83, 0.22);
 }
 
 /* No Doctors Found */

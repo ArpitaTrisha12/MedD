@@ -29,6 +29,7 @@
   width: 170px;
   cursor: pointer;
   object-fit: contain;
+  filter: hue-rotate(-60deg) saturate(0.9);
 }
 
 /* Navigation Links */
@@ -44,7 +45,7 @@
 }
 
 .nav-link {
-  color: #49667d;
+  color: #49666b;
   text-decoration: none;
   font-size: 14px;
   font-weight: 650;
@@ -55,36 +56,36 @@
 }
 
 .nav-link:hover {
-  color: #176b70;
-  background: #edf6f2;
+  color: var(--medd-primary);
+  background: var(--medd-mint-soft);
 }
 
 .nav-link.active {
-  color: #176b70;
-  background: #e4f3f5;
+  color: var(--medd-primary-dark);
+  background: var(--medd-mint);
 }
 
 /* Create Account Button */
 
 .create-account {
-  background: #176b70;
+  background: var(--medd-primary);
   color: white;
-  border: 1px solid #176b70;
+  border: 1px solid var(--medd-primary);
   padding: 11px 23px;
   border-radius: 12px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 650;
-  box-shadow: 0 4px 11px rgba(23, 107, 112, 0.18);
+  box-shadow: 0 4px 11px rgba(23, 107, 104, 0.18);
   transition: all 0.2s ease;
 }
 
 .create-account:hover {
-  background: #12575c;
-  border-color: #12575c;
+  background: var(--medd-primary-dark);
+  border-color: var(--medd-primary-dark);
   color: white;
   transform: translateY(-1px);
-  box-shadow: 0 7px 15px rgba(23, 107, 112, 0.24);
+  box-shadow: 0 7px 15px rgba(18, 86, 83, 0.24);
 }
 
 .navbar-actions {
@@ -99,10 +100,10 @@
   width: 43px;
   height: 43px;
   padding: 0;
-  border: 1px solid #dcebf0;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 13px;
-  background: #f5fbfc;
-  color: #267c91;
+  background: var(--medd-mint-soft);
+  color: var(--medd-accent);
   cursor: pointer;
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -120,8 +121,8 @@
 
 .navbar-search-button:hover,
 .navbar-search-button.active {
-  background: #e7f6f7;
-  box-shadow: 0 4px 12px rgba(41, 126, 145, 0.13);
+  background: var(--medd-mint);
+  box-shadow: 0 4px 12px rgba(38, 145, 138, 0.13);
   transform: translateY(-1px);
 }
 
@@ -154,7 +155,7 @@
 .navbar-search-panel > label {
   display: block;
   margin-bottom: 10px;
-  color: #315568;
+  color: var(--medd-ink);
   font-size: 13px;
   font-weight: 700;
 }
@@ -164,16 +165,16 @@
   align-items: center;
   gap: 9px;
   padding: 0 11px;
-  border: 1px solid #d9e8ed;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 11px;
-  background: #f8fcfd;
-  color: #4a8c9a;
+  background: var(--medd-mint-soft);
+  color: var(--medd-primary);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .navbar-search-field:focus-within {
-  border-color: #64b8bd;
-  box-shadow: 0 0 0 3px rgba(69, 173, 180, 0.13);
+  border-color: var(--medd-accent);
+  box-shadow: 0 0 0 3px rgba(38, 145, 138, 0.13);
 }
 
 .navbar-search-field input {
@@ -183,7 +184,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #24485b;
+  color: var(--medd-ink);
   font: inherit;
   font-size: 13px;
 }
@@ -205,8 +206,8 @@
 }
 
 .search-close-button:hover {
-  color: #1d7180;
-  background: #e8f4f6;
+  color: var(--medd-primary);
+  background: var(--medd-mint);
 }
 
 .navbar-search-results {
@@ -246,7 +247,7 @@
 }
 
 .doctor-search-result:hover {
-  background: #f0f8f9;
+  background: var(--medd-mint-soft);
   transform: translateX(2px);
 }
 
@@ -254,9 +255,9 @@
   flex: 0 0 auto;
   width: 43px;
   height: 43px;
-  border: 1px solid #e1edf0;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 12px;
-  background: #eef8fa;
+  background: var(--medd-mint-soft);
   object-fit: cover;
   object-position: top;
 }
@@ -285,7 +286,7 @@
 
 .search-result-arrow {
   margin-left: auto;
-  color: #3b9da7;
+  color: var(--medd-accent);
 }
 
 /* Profile */
@@ -309,14 +310,14 @@
   height: 42px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #d5e9f5;
+  border: 2px solid var(--medd-mint-border);
   box-shadow: 0 2px 6px rgba(27, 73, 110, 0.12);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .navbar-profile-image:hover {
-  border-color: #50a1d6;
-  box-shadow: 0 0 0 3px rgba(80, 161, 214, 0.14);
+  border-color: var(--medd-accent);
+  box-shadow: 0 0 0 3px rgba(38, 145, 138, 0.14);
 }
 
 .profile-arrow {
@@ -377,7 +378,7 @@
 
 .profile-dropdown button:hover {
   background: #edf6f2;
-  color: #176b70;
+  color: var(--medd-primary);
 }
 
 .profile-dropdown .logout-option {

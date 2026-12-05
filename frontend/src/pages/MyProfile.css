@@ -17,8 +17,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eef1ff;
-  color: #4f63df;
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark);
   font-size: 36px;
   font-weight: 700;
 }

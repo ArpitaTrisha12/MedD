@@ -10,12 +10,12 @@
     url('/medical-pattern.svg'),
     linear-gradient(rgba(247, 250, 252, 0.82), rgba(247, 250, 252, 0.82)),
     url('/hospital-interior.svg'),
-    linear-gradient(180deg, #f3f8fb 0%, #fff 46%, #f2f7fa 100%);
+    linear-gradient(180deg, var(--medd-mint-soft) 0%, #fff 46%, var(--medd-mint-soft) 100%);
   background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   background-size: 720px 610px, 100% 100%, cover, 100% 100%;
   background-position: 0 0, center, center, center;
   background-attachment: scroll, scroll, fixed, scroll;
-  color: #173b59;
+  color: var(--medd-ink);
 }
 
 /* =================================
@@ -28,15 +28,15 @@
   justify-content: flex-start;
   position: relative;
   isolation: isolate;
-  background: #173b59;
-  border: 1px solid #173b59;
+  background: var(--medd-primary-dark);
+  border: 1px solid var(--medd-primary-dark);
   border-radius: 22px;
   padding: 64px 8%;
   min-height: 470px;
   overflow: hidden;
   width: 100%;
   box-sizing: border-box;
-  box-shadow: 0 12px 30px rgba(23, 59, 89, 0.14);
+  box-shadow: 0 12px 30px rgba(18, 86, 83, 0.14);
 }
 
 .hero::before {
@@ -54,9 +54,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(23, 59, 89, 0.72) 0%,
-    rgba(23, 59, 89, 0.52) 48%,
-    rgba(23, 59, 89, 0.22) 100%
+    rgba(18, 86, 83, 0.72) 0%,
+    rgba(18, 86, 83, 0.52) 48%,
+    rgba(18, 86, 83, 0.22) 100%
   );
 }
 
@@ -73,7 +73,7 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 18px;
-  color: #e4f3f5;
+  color: var(--medd-mint);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -84,7 +84,7 @@
   width: 24px;
   height: 2px;
   border-radius: 99px;
-  background: #e4f3f5;
+  background: var(--medd-mint);
 }
 
 .hero-left h1 {
@@ -114,21 +114,21 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #176b70;
+  background: var(--medd-primary);
   color: #fff;
-  border: 1px solid #176b70;
+  border: 1px solid var(--medd-primary);
   padding: 14px 22px;
   border-radius: 10px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
   transition: background-color 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 5px 14px rgba(11, 38, 57, 0.18);
+  box-shadow: 0 5px 14px rgba(18, 86, 83, 0.18);
 }
 
 .hero-button:hover {
-  background: #12575c;
-  border-color: #12575c;
+  background: var(--medd-primary-dark);
+  border-color: var(--medd-primary-dark);
   transform: translateY(-1px);
 }
 
@@ -149,7 +149,7 @@
   border: 1px solid #dce5eb;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 10px 24px rgba(23, 59, 89, 0.09);
+  box-shadow: 0 10px 24px rgba(18, 86, 83, 0.09);
 }
 
 .home-stat-card {
@@ -172,8 +172,8 @@
   width: 48px;
   height: 48px;
   border-radius: 15px;
-  color: #176b70;
-  background: #e4f3f5;
+  color: var(--medd-primary);
+  background: var(--medd-mint);
 }
 
 .home-stat-icon svg,
@@ -194,7 +194,7 @@
 .home-stat-copy strong {
   display: block;
   margin-bottom: 3px;
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 25px;
   line-height: 1.1;
   font-weight: 800;
@@ -230,8 +230,8 @@
   padding: 25px 12px;
   border: 1px solid #d8e6ed;
   border-radius: 18px;
-  background: #edf5fa;
-  box-shadow: 0 8px 20px rgba(23, 59, 89, 0.05);
+  background: var(--medd-mint-soft);
+  box-shadow: 0 8px 20px rgba(18, 86, 83, 0.05);
 }
 
 .home-feature {
@@ -252,14 +252,14 @@
 }
 
 .home-feature-icon {
-  color: #176b70;
+  color: var(--medd-primary);
   background: #fff;
   box-shadow: none;
 }
 
 .home-feature h2 {
   margin-bottom: 5px;
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 14px;
   font-weight: 750;
 }
@@ -283,7 +283,7 @@
   border-radius: 20px;
   background:
     url('/medical-pattern.svg') right 42% / 330px 280px no-repeat,
-    linear-gradient(135deg, #e4f3f5 0%, #edf6f2 54%, #f8fbfa 100%);
+    linear-gradient(135deg, var(--medd-mint) 0%, #edf6f2 54%, #f8fbfa 100%);
   box-shadow: none;
   text-align: center;
   padding: 62px 20px 55px;
@@ -297,7 +297,7 @@
   font-weight: 800;
   margin-bottom: 15px;
 
-  color: #173b59;
+  color: var(--medd-ink);
 }
 
 .speciality > p {
@@ -366,7 +366,7 @@
 }
 
 .speciality-item:hover img {
-  box-shadow: 0 5px 14px rgba(23, 59, 89, 0.12);
+  box-shadow: 0 5px 14px rgba(18, 86, 83, 0.12);
 }
 
 /* =================================
@@ -384,7 +384,7 @@
   font-weight: 800;
   margin-bottom: 8px;
 
-  color: #173b59;
+  color: var(--medd-ink);
 }
 
 .section-heading p {
@@ -401,7 +401,7 @@
   font-size: 36px;
   font-weight: 800;
 
-  color: #173b59;
+  color: var(--medd-ink);
 }
 
 /* =================================
@@ -439,7 +439,7 @@
 
 .top-doctor-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 9px 20px rgba(23, 59, 89, 0.1);
+  box-shadow: 0 9px 20px rgba(18, 86, 83, 0.1);
 }
 
 .top-doctor-card:not(.is-interactive) {
@@ -455,7 +455,7 @@
   height: 235px;
   object-fit: cover;
   object-position: top;
-  background: #eaf4f9;
+  background: var(--medd-mint-soft);
   display: block;
 }
 
@@ -467,7 +467,7 @@
 }
 
 .doctor-status {
-  color: #176b70;
+  color: var(--medd-primary);
   font-size: 12px;
   display: flex;
   align-items: center;
@@ -479,11 +479,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #176b70;
+  background: var(--medd-primary);
 }
 
 .top-doctor-info h3 {
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 17px;
   font-weight: 700;
   margin-bottom: 7px;
@@ -495,7 +495,7 @@
   flex-wrap: wrap;
   gap: 5px;
   margin: 2px 0 9px;
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 11px;
 }
 
@@ -544,7 +544,7 @@
   border: 1px solid #cde2dc;
   border-radius: 8px;
   background: #edf6f2;
-  color: #176b70;
+  color: var(--medd-primary);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -552,8 +552,8 @@
 }
 
 .top-doctor-book-button:hover {
-  border-color: #176b70;
-  background: #176b70;
+  border-color: var(--medd-primary);
+  background: var(--medd-primary);
   color: #fff;
 }
 
@@ -562,9 +562,9 @@
 .more-doctors-button {
   margin-top: 35px;
   padding: 12px 35px;
-  border: 1px solid #176b70;
+  border: 1px solid var(--medd-primary);
   border-radius: 9px;
-  background: #176b70;
+  background: var(--medd-primary);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -573,8 +573,8 @@
 }
 
 .more-doctors-button:hover {
-  background: #12575c;
-  border-color: #12575c;
+  background: var(--medd-primary-dark);
+  border-color: var(--medd-primary-dark);
   transform: translateY(-1px);
 }
 
@@ -654,7 +654,7 @@
   border-radius: 13px;
   background: #fff;
 
-  box-shadow: 0 6px 18px rgba(23, 59, 89, 0.05);
+  box-shadow: 0 6px 18px rgba(18, 86, 83, 0.05);
   box-sizing: border-box;
 }
 
@@ -672,7 +672,7 @@
 }
 
 .review-field label {
-  color: #173b59;
+  color: var(--medd-ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -689,7 +689,7 @@
   outline: none;
   font-family: inherit;
   font-size: 14px;
-  color: #173b59;
+  color: var(--medd-ink);
 
   box-sizing: border-box;
   transition: border 0.3s, box-shadow 0.3s;
@@ -698,7 +698,7 @@
 .review-field input:focus,
 .review-field textarea:focus,
 .review-field select:focus {
-  border-color: #176b70;
+  border-color: var(--medd-primary);
   box-shadow: 0 0 0 3px rgba(23, 107, 112, 0.12);
 }
 
@@ -748,7 +748,7 @@
   border: none;
   border-radius: 9px;
 
-  background: #176b70;
+  background: var(--medd-primary);
   color: white;
 
   font-size: 15px;
@@ -759,7 +759,7 @@
 }
 
 .review-submit:hover {
-  background: #12575c;
+  background: var(--medd-primary-dark);
   transform: translateY(-1px);
 }
 
@@ -771,7 +771,7 @@
 }
 
 .review-status {
-  color: #176b70;
+  color: var(--medd-primary);
   font-size: 13px;
   text-align: center;
   margin-top: 10px;
@@ -786,7 +786,7 @@
   margin-top: 0;
   padding: 2px 0 0;
   border-top: 1px solid #dbe7ee;
-  background: #edf5fa;
+  background: var(--medd-mint-soft);
 }
 
 .footer-bottom {
@@ -869,9 +869,9 @@
   .hero::after {
     background: linear-gradient(
       180deg,
-      rgba(23, 59, 89, 0.76) 0%,
-      rgba(23, 59, 89, 0.54) 60%,
-      rgba(23, 59, 89, 0.28) 100%
+      rgba(18, 86, 83, 0.76) 0%,
+      rgba(18, 86, 83, 0.54) 60%,
+      rgba(18, 86, 83, 0.28) 100%
     );
   }
 

@@ -9,14 +9,14 @@
 .payment-result-card {
   width: min(100%, 620px);
   padding: clamp(24px, 5vw, 42px);
-  border: 1px solid #c8dce8;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 20px;
-  background: linear-gradient(145deg, #fff, #f5f9fc 72%, #e5f3fa);
-  box-shadow: 0 18px 48px rgba(23, 59, 87, 0.12);
+  background: linear-gradient(145deg, #fff, var(--medd-mint-soft) 72%, var(--medd-mint));
+  box-shadow: 0 18px 48px rgba(18, 86, 83, 0.12);
 }
 
 .payment-result-eyebrow {
-  color: #0f8179;
+  color: var(--medd-primary);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -24,7 +24,7 @@
 
 .payment-result-card h1 {
   margin: 10px 0 22px;
-  color: #173b57;
+  color: var(--medd-ink);
   font-size: clamp(24px, 4vw, 32px);
 }
 
@@ -32,14 +32,14 @@
   display: inline-flex;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #e5f3fa;
-  color: #355769;
+  background: var(--medd-mint);
+  color: var(--medd-primary-dark);
   font-weight: 800;
 }
 
 .payment-result-status.paid {
   background: #d4f0eb;
-  color: #0f7069;
+  color: var(--medd-primary-dark);
 }
 
 .payment-result-status.failed {
@@ -76,7 +76,7 @@
 
 .payment-result-card dd {
   margin: 0;
-  color: #173b57;
+  color: var(--medd-ink);
   font-weight: 700;
   text-align: right;
   overflow-wrap: anywhere;
@@ -88,7 +88,7 @@
   margin-top: 12px;
   padding: 12px 18px;
   border-radius: 10px;
-  background: linear-gradient(110deg, #173b57, #0f9d91);
+  background: linear-gradient(110deg, var(--medd-primary-dark), var(--medd-accent));
   color: #fff;
   font-weight: 700;
   text-decoration: none;

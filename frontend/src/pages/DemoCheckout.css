@@ -9,11 +9,11 @@
 .demo-checkout-card {
   width: min(100%, 660px);
   padding: clamp(22px, 5vw, 42px);
-  border: 1px solid #c8dce8;
-  border-top: 5px solid #0f9d91;
+  border: 1px solid var(--medd-mint-border);
+  border-top: 5px solid var(--medd-accent);
   border-radius: 20px;
-  background: linear-gradient(145deg, #fff 0%, #f5f9fc 65%, #e5f3fa 100%);
-  box-shadow: 0 20px 50px rgba(23, 59, 87, 0.12);
+  background: linear-gradient(145deg, #fff 0%, var(--medd-mint-soft) 65%, var(--medd-mint) 100%);
+  box-shadow: 0 20px 50px rgba(18, 86, 83, 0.12);
 }
 
 .demo-checkout-banner {
@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #0f8179;
+  color: var(--medd-primary);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -31,23 +31,23 @@
   padding: 7px 10px;
   border-radius: 999px;
   background: #d4f0eb;
-  color: #0f7069;
+  color: var(--medd-primary-dark);
   letter-spacing: 0.06em;
 }
 
 .demo-checkout-card h1 {
   margin: 18px 0 10px;
-  color: #173b57;
+  color: var(--medd-ink);
   font-size: clamp(26px, 4vw, 34px);
 }
 
 .demo-checkout-disclaimer {
   margin: 0;
   padding: 13px 15px;
-  border: 1px solid #b9dbe6;
+  border: 1px solid var(--medd-mint-border);
   border-radius: 11px;
-  background: #e5f3fa;
-  color: #355769;
+  background: var(--medd-mint);
+  color: var(--medd-ink);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -81,7 +81,7 @@
 
 .demo-checkout-details dd {
   margin: 0;
-  color: #173b57;
+  color: var(--medd-ink);
   font-size: 13px;
   font-weight: 700;
   text-align: right;
@@ -114,8 +114,8 @@
 }
 
 .demo-success-button {
-  background: linear-gradient(110deg, #173b57, #0f9d91);
-  box-shadow: 0 8px 18px rgba(15, 157, 145, 0.2);
+  background: linear-gradient(110deg, var(--medd-primary-dark), var(--medd-accent));
+  box-shadow: 0 8px 18px rgba(38, 145, 138, 0.2);
 }
 
 .demo-failure-button {
@@ -135,7 +135,7 @@
 }
 
 .demo-result-link {
-  background: #173b57;
+  background: var(--medd-primary-dark);
 }
 
 .demo-checkout-error {
@@ -145,14 +145,14 @@
 .demo-checkout-back {
   display: inline-flex;
   margin-top: 22px;
-  color: #176f69;
+  color: var(--medd-primary-dark);
   font-size: 13px;
   font-weight: 700;
 }
 
 .demo-checkout-card button:focus-visible,
 .demo-checkout-card a:focus-visible {
-  outline: 3px solid rgba(15, 157, 145, 0.35);
+  outline: 3px solid rgba(38, 145, 138, 0.35);
   outline-offset: 3px;
 }
 
