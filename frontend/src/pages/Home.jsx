@@ -346,6 +346,14 @@ const Home = () => {
                   )
                 })()}
 
+                <p className="doctor-speciality">
+                  {doctor.speciality}
+                </p>
+
+                <p className="doctor-division">
+                  {doctor.division} Division
+                </p>
+
                 {canBookAppointments && (
                   <button
                     type="button"
@@ -358,14 +366,6 @@ const Home = () => {
                     Book Appointment
                   </button>
                 )}
-
-                <p className="doctor-speciality">
-                  {doctor.speciality}
-                </p>
-
-                <p className="doctor-division">
-                  {doctor.division} Division
-                </p>
 
               </div>
             </div>
