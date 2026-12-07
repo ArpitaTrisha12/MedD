@@ -4,6 +4,7 @@ import Patient from '../models/Patient.js'
 import Admin from '../models/Admin.js'
 import DoctorAccount from '../models/DoctorAccount.js'
 import Payment from '../models/Payment.js'
+import HealthReport from '../models/HealthReport.js'
 
 const isUpcoming = (appointment) =>
   appointment.status !== 'Cancelled' &&
@@ -74,6 +75,29 @@ export const getDashboard = async (req, res, next) => {
         paidPayments.map((item) => String(item.appointment)),
       )
       const today = new Date().toISOString().slice(0, 10)
+      const visitedPatients = [...new Map(
+        appointments
+          .filter((item) => item.patient && item.status === 'Completed')
+          .map((item) => [String(item.patient._id), item.patient]),
+      ).values()]
+      const relevantPatients = [...new Map(
+        appointments
+          .filter((item) => item.patient && item.status !== 'Cancelled')
+          .map((item) => [String(item.patient._id), item.patient]),
+      ).values()]
+      const reportPatients = relevantPatients.map((patient) => patient._id)
+      const unreadReports = req.user.doctorId && reportPatients.length
+        ? await HealthReport.countDocuments({
+          patient: { $in: reportPatients },
+          seenBy: { $nin: [req.user.doctorId] },
+        })
+        : 0
+      const doctorReports = req.user.doctorId && reportPatients.length
+        ? await HealthReport.find({ patient: { $in: reportPatients } })
+          .populate('patient', 'fullName email')
+          .sort({ reportDate: -1, createdAt: -1 })
+          .lean()
+        : []
 
       return res.json({
         role: 'Doctor',
@@ -83,13 +107,33 @@ export const getDashboard = async (req, res, next) => {
             (item) => item.appointmentDate === today && item.status !== 'Cancelled',
           ).length,
           pendingAppointments: appointments.filter((item) => item.status === 'Pending').length,
+          reports: unreadReports,
+          visitedPatients: visitedPatients.length,
         },
         doctorId: req.user.doctorId || null,
-        patients: [...new Map(
-          appointments
-            .filter((item) => item.patient && item.status !== 'Cancelled')
-            .map((item) => [String(item.patient._id), item.patient]),
-        ).values()],
+        patients: relevantPatients,
+        visitedPatientRecords: visitedPatients.map((patient) => {
+          const patientAppointments = appointments.filter(
+            (item) => item.patient &&
+              String(item.patient._id) === String(patient._id) &&
+              item.status === 'Completed',
+          )
+          return {
+            patient,
+            appointments: patientAppointments.map((item) => ({
+              _id: item._id,
+              appointmentDate: item.appointmentDate,
+              appointmentTime: item.appointmentTime,
+              status: item.status,
+            })),
+          }
+        }),
+        healthReports: doctorReports.map((report) => ({
+          ...report,
+          status: (report.seenBy || []).some(
+            (doctorId) => String(doctorId) === String(req.user.doctorId),
+          ) ? 'Seen' : 'Unread',
+        })),
         recentAppointments: recentAppointments.map((item) => ({
           ...item,
           paymentStatus: paidAppointmentIds.has(String(item._id)) ? 'Paid' : 'Unpaid',

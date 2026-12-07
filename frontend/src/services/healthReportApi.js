@@ -43,3 +43,16 @@ export const downloadHealthReport = async (reportId, originalName) => {
   link.remove()
   window.URL.revokeObjectURL(url)
 }
+
+export const viewHealthReport = async (reportId) => {
+  const response = await reportClient.get(
+    `/api/health-reports/${encodeURIComponent(reportId)}/download`,
+    { responseType: 'blob' },
+  )
+  const url = window.URL.createObjectURL(response.data)
+  const opened = window.open(url, '_blank', 'noopener,noreferrer')
+  if (!opened) {
+    window.location.href = url
+  }
+  window.setTimeout(() => window.URL.revokeObjectURL(url), 60_000)
+}

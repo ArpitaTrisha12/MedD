@@ -111,6 +111,13 @@ export const downloadHealthReport = async (req, res, next) => {
       return res.status(404).json({ message: 'Stored report file not found.' })
     }
 
+    if (req.accountRole === 'Doctor' && req.user.doctorId) {
+      await HealthReport.updateOne(
+        { _id: report._id },
+        { $addToSet: { seenBy: req.user.doctorId } },
+      )
+    }
+
     res.setHeader('Content-Type', report.mimeType)
     res.setHeader(
       'Content-Disposition',

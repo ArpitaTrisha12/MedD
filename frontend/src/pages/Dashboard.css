@@ -103,6 +103,28 @@
   line-height: 1;
 }
 
+.dashboard-report-card {
+  padding-right: 52px;
+}
+
+.dashboard-unread-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  min-width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0 7px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #df4b55;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(223, 75, 85, 0.25);
+}
+
 .dashboard-section {
   margin-top: 20px;
   padding: 24px;
@@ -124,6 +146,63 @@
   margin: 4px 0 2px;
   color: var(--medd-ink);
   font-size: 16px;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+  margin-bottom: 0;
+}
+
+.dashboard-section-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #df4b55;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.report-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.report-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.report-status-unread {
+  background: #fff0ef;
+  color: #b13d34;
+}
+
+.report-status-seen {
+  background: #eaf8f0;
+  color: #24744d;
+}
+
+.visited-appointment {
+  display: block;
+  margin-top: 3px;
+  color: #687f93;
+  font-size: 12px;
 }
 
 .dashboard-section > p {
@@ -593,6 +672,11 @@
 
   .medical-record-row button {
     width: 100%;
+  }
+
+  .report-row-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .admin-review-row {

@@ -16,6 +16,7 @@ import {
   fetchDoctorPatientReports,
   fetchMyHealthReports,
   uploadHealthReport,
+  viewHealthReport,
 } from '../services/healthReportApi'
 import {
   createDoctorAccount,
@@ -297,10 +298,22 @@ const Dashboard = () => {
       ])
       setPatientRecord(record)
       setReports(patientReports)
+      fetchDashboard().then(setDashboard).catch(() => {})
     } catch (requestError) {
       setPatientRecord(null)
       setReports([])
       setNotice(requestError.response?.data?.message || 'Unable to access patient records.')
+    }
+  }
+
+  const openHealthReport = async (report) => {
+    try {
+      await viewHealthReport(report._id)
+      if (dashboard.role === 'Doctor') {
+        fetchDashboard().then(setDashboard).catch(() => {})
+      }
+    } catch (requestError) {
+      setNotice(requestError.response?.data?.message || 'Unable to download health report.')
     }
   }
 
@@ -329,9 +342,17 @@ const Dashboard = () => {
 
       <div className="dashboard-summary-grid">
         {Object.entries(summary).map(([key, value]) => (
-          <div className="dashboard-summary-card" key={key}>
+          <div
+            className={`dashboard-summary-card${key === 'reports' ? ' dashboard-report-card' : ''}`}
+            key={key}
+          >
             <span>{key.replace(/([A-Z])/g, ' $1').replace(/^./, (letter) => letter.toUpperCase())}</span>
             <strong>{value}</strong>
+            {key === 'reports' && value > 0 && (
+              <b className="dashboard-unread-badge" aria-label={`${value} unread reports`}>
+                {value}
+              </b>
+            )}
           </div>
         ))}
       </div>
@@ -361,6 +382,65 @@ const Dashboard = () => {
                   ))}
               </div>
             ))
+          )}
+        </section>
+      )}
+
+      {dashboard.role === 'Doctor' && (
+        <section className="dashboard-section">
+          <div className="dashboard-section-heading">
+            <h2>Reports</h2>
+            {(dashboard.summary?.reports || 0) > 0 && (
+              <span className="dashboard-section-badge" aria-label={`${dashboard.summary.reports} unread reports`}>
+                {dashboard.summary.reports} unread
+              </span>
+            )}
+          </div>
+          {(dashboard.healthReports || []).length === 0 ? (
+            <p>No patient reports available.</p>
+          ) : (
+            <div className="medical-record-list">
+              {dashboard.healthReports.map((report) => (
+                <article className="medical-record-row" key={report._id}>
+                  <div>
+                    <strong>{report.patient?.fullName || 'Patient'}</strong>
+                    <span>{report.title} • {report.reportType} • {report.reportDate}</span>
+                  </div>
+                  <div className="report-row-actions">
+                    <span className={`report-status report-status-${report.status.toLowerCase()}`}>
+                      {report.status}
+                    </span>
+                    <button type="button" onClick={() => openHealthReport(report)}>View Report</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {dashboard.role === 'Doctor' && (
+        <section className="dashboard-section">
+          <h2>Visited Patients</h2>
+          {(dashboard.visitedPatientRecords || []).length === 0 ? (
+            <p>No completed appointments found.</p>
+          ) : (
+            <div className="medical-record-list">
+              {dashboard.visitedPatientRecords.map((record) => (
+                <article className="medical-record-row" key={record.patient._id}>
+                  <div>
+                    <strong>{record.patient.fullName}</strong>
+                    <span>{record.patient.email}</span>
+                    {record.appointments.map((appointment) => (
+                      <span className="visited-appointment" key={appointment._id}>
+                        {appointment.appointmentDate} at {formatTime12Hour(appointment.appointmentTime)}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="appointment-status status-completed">Completed</span>
+                </article>
+              ))}
+            </div>
           )}
         </section>
       )}
@@ -488,7 +568,7 @@ const Dashboard = () => {
                   <strong>{report.title}</strong>
                   <span>{report.reportType} • {report.reportDate}</span>
                 </div>
-                <button type="button" onClick={() => downloadHealthReport(report._id, report.originalName)}>Download</button>
+                <button type="button" onClick={() => openHealthReport(report)}>Download</button>
               </div>
             ))}
           </section>
