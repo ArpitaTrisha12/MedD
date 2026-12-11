@@ -71,6 +71,21 @@ const Home = () => {
   const { user } = useAuth()
   const canBookAppointments = user?.role === 'Patient'
   const { doctors, isLoading, error } = useDoctors({ featured: true })
+  const handleHeroAppointment = () => {
+    const appointmentRoute = { pathname: '/doctors' }
+
+    if (user?.role === 'Patient') {
+      navigate(appointmentRoute)
+      return
+    }
+
+    if (!user) {
+      navigate('/login', { state: { from: appointmentRoute } })
+      return
+    }
+
+    navigate('/dashboard')
+  }
 
   const [review, setReview] = useState({
     name: user?.name || '',
@@ -204,15 +219,13 @@ const Home = () => {
             </p>
           </div>
 
-          {canBookAppointments && (
-            <button
-              className="hero-button"
-              onClick={() => navigate('/doctors')}
-            >
-              Book an Appointment
-              <img src={assets.arrow_icon} alt="" />
-            </button>
-          )}
+          <button
+            className="hero-button"
+            onClick={handleHeroAppointment}
+          >
+            Book an Appointment
+            <img src={assets.arrow_icon} alt="" />
+          </button>
         </div>
 
         <div className="hero-right">

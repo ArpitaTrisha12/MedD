@@ -136,17 +136,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--medd-primary-dark);
-  color: #fff;
-  border: 3px solid var(--medd-primary);
+  background: #fff;
+  color: var(--medd-primary-dark);
+  border: 2px solid rgba(255, 255, 255, 0.72);
   padding: 14px 22px;
-  border-radius: 10px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   box-shadow: 0 5px 14px rgba(18, 86, 83, 0.12);
-  animation: hero-button-attention 2.8s ease-in-out infinite;
 }
 
 .hero-button:hover {
@@ -155,7 +154,6 @@
   color: #fff;
   transform: translateY(-3px);
   box-shadow: 0 9px 20px rgba(18, 86, 83, 0.24);
-  animation-play-state: paused;
 }
 
 .hero-button:active {
@@ -175,7 +173,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-button,
-  .top-doctor-book-button:hover {
+  .top-doctor-book-button:hover,
+  .home-stat-copy strong {
     animation: none;
   }
 }
@@ -192,7 +191,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  margin: -6px 3.5% 0;
+  margin: 12px 3.5% 0;
   padding: 24px 16px;
   border: 1px solid #dce5eb;
   border-radius: 18px;
@@ -246,6 +245,17 @@
   font-size: 25px;
   line-height: 1.1;
   font-weight: 800;
+  transform-origin: left center;
+  animation: statistic-number-breathe 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes statistic-number-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
 }
 
 .home-stat-copy h2 {
@@ -379,7 +389,7 @@
   object-fit: contain;
   border-radius: 50%;
   background: #eaf5f2;
-  animation: speciality-icon-float 5.5s ease-in-out infinite;
+  animation: speciality-icon-float 2.5s ease-in-out infinite;
   transition: box-shadow 0.3s;
 }
 
@@ -450,6 +460,21 @@
   font-weight: 800;
 
   color: var(--medd-ink);
+}
+
+.speciality > h2,
+.top-doctors .section-heading h2,
+.patient-review .section-heading h2 {
+  background: linear-gradient(
+    90deg,
+    var(--medd-primary-dark) 0%,
+    var(--medd-accent) 55%,
+    #61b85f 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 /* =================================
@@ -960,7 +985,7 @@
   }
 
   .home-statistics {
-    margin: -6px 3% 0;
+    margin: 12px 3% 0;
     padding: 18px 9px;
     border-radius: 16px;
   }
