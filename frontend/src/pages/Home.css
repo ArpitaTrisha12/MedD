@@ -25,7 +25,7 @@
 .hero {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   position: relative;
   isolation: isolate;
   background: var(--medd-primary-dark);
@@ -61,7 +61,7 @@
 }
 
 .hero-left {
-  flex: 0 1 660px;
+  flex: 0 1 58%;
   min-width: 0;
   color: #fff;
   position: relative;
@@ -71,20 +71,11 @@
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   margin-bottom: 18px;
   color: var(--medd-mint);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.15em;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  width: 24px;
-  height: 2px;
-  border-radius: 99px;
-  background: var(--medd-mint);
 }
 
 .hero-left h1 {
@@ -100,22 +91,53 @@
 .hero-description {
   display: flex;
   align-items: center;
+  gap: 15px;
   margin-bottom: 28px;
 }
 
+.hero-description img {
+  flex: 0 0 auto;
+  width: 100px;
+  height: auto;
+}
+
 .hero-description p {
+  flex: 1 1 0;
+  min-width: 0;
   color: rgba(255, 255, 255, 0.9);
   font-size: 15px;
   line-height: 1.6;
   max-width: 430px;
 }
 
+.hero-right {
+  flex: 0 1 42%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-right img {
+  width: 100%;
+  max-width: 470px;
+  max-height: 390px;
+  object-fit: contain;
+  object-position: bottom right;
+  display: block;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 16px 22px rgba(27, 95, 113, 0.13));
+}
+
 .hero-button {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--medd-mint);
-  color: var(--medd-primary-dark);
+  background: var(--medd-primary-dark);
+  color: #fff;
   border: 3px solid var(--medd-primary);
   padding: 14px 22px;
   border-radius: 10px;
@@ -128,8 +150,8 @@
 }
 
 .hero-button:hover {
-  background: var(--medd-primary-dark);
-  border-color: var(--medd-primary-dark);
+  background: var(--medd-primary);
+  border-color: var(--medd-primary);
   color: #fff;
   transform: translateY(-3px);
   box-shadow: 0 9px 20px rgba(18, 86, 83, 0.24);
@@ -152,7 +174,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-button {
+  .hero-button,
+  .top-doctor-book-button:hover {
     animation: none;
   }
 }
@@ -573,13 +596,21 @@
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .top-doctor-book-button:hover {
-  border-color: var(--medd-primary);
-  background: var(--medd-primary);
+  border-color: var(--medd-primary-dark);
+  background: var(--medd-primary-dark);
   color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(18, 86, 83, 0.24);
+  animation: hero-button-attention 2.8s ease-in-out infinite;
 }
 
 /* More Doctors Button */
@@ -846,6 +877,10 @@
     font-size: clamp(32px, 3.7vw, 42px);
   }
 
+  .hero-right img {
+    max-height: 350px;
+  }
+
   .home-statistics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px 0;
@@ -879,6 +914,7 @@
   /* Hero */
 
   .hero {
+    flex-direction: column;
     align-items: flex-start;
     min-height: 410px;
     padding: 52px 7%;
@@ -887,8 +923,27 @@
   }
 
   .hero-left {
-    flex: 0 1 620px;
+    flex: 0 1 auto;
     width: 100%;
+  }
+
+  .hero-description img {
+    width: 80px;
+  }
+
+  .hero-right {
+    flex: 0 0 auto;
+    align-self: center;
+    justify-content: center;
+    width: 100%;
+    height: 245px;
+    margin-top: 16px;
+  }
+
+  .hero-right img {
+    width: min(100%, 360px);
+    max-height: 270px;
+    object-position: center bottom;
   }
 
   .hero::after {
@@ -1057,6 +1112,22 @@
     min-height: 390px;
     padding: 42px 22px;
     border-radius: 18px;
+  }
+
+  .hero-description {
+    gap: 10px;
+  }
+
+  .hero-description img {
+    width: 68px;
+  }
+
+  .hero-right {
+    height: 215px;
+  }
+
+  .hero-right img {
+    max-height: 235px;
   }
 
   @media (prefers-reduced-motion: reduce) {

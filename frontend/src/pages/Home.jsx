@@ -197,6 +197,7 @@ const Home = () => {
           </h1>
 
           <div className="hero-description">
+            <img src={assets.group_profiles} alt="Three MedD doctors" />
             <p>
               Find qualified doctors across Bangladesh and book appointments
               according to your needs and preferred schedule.
@@ -212,6 +213,10 @@ const Home = () => {
               <img src={assets.arrow_icon} alt="" />
             </button>
           )}
+        </div>
+
+        <div className="hero-right">
+          <img src={assets.header_img} alt="MedD healthcare professionals" />
         </div>
 
       </section>
