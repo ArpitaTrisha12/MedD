@@ -58,6 +58,58 @@ test('audit service ignores caller fields outside the safe audit schema', async 
   }
 })
 
+test('audit service passes a provided session to the audit write', async () => {
+  const originalCreate = AuditLog.create
+  const session = { transactionSession: true }
+  let createArguments
+  AuditLog.create = async (...args) => {
+    createArguments = args
+    return [args[0][0]]
+  }
+
+  try {
+    const result = await recordAudit({
+      action: 'Refund reserved',
+      userId: '507f1f77bcf86cd799439011',
+      userRole: 'Admin',
+      relatedRecordId: 'refund-record',
+      module: 'payments',
+      operationType: 'CREATE',
+      session,
+    })
+
+    assert.equal(createArguments.length, 2)
+    assert.equal(createArguments[1].session, session)
+    assert.equal(createArguments[0][0].relatedRecordId, 'refund-record')
+    assert.equal(result, createArguments[0][0])
+  } finally {
+    AuditLog.create = originalCreate
+  }
+})
+
+test('audit service propagates transactional audit write errors', async () => {
+  const originalCreate = AuditLog.create
+  const expectedError = new Error('transaction audit failed')
+  AuditLog.create = async () => { throw expectedError }
+
+  try {
+    await assert.rejects(
+      recordAudit({
+        action: 'Refund reserved',
+        userId: '507f1f77bcf86cd799439011',
+        userRole: 'Admin',
+        relatedRecordId: 'refund-record',
+        module: 'payments',
+        operationType: 'CREATE',
+        session: { transactionSession: true },
+      }),
+      (error) => error === expectedError,
+    )
+  } finally {
+    AuditLog.create = originalCreate
+  }
+})
+
 test('audit history applies role, action, module, inclusive date and pagination filters', async () => {
   const originalFind = AuditLog.find
   const originalCountDocuments = AuditLog.countDocuments

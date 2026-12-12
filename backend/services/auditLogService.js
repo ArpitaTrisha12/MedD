@@ -7,11 +7,21 @@ export const recordAudit = async ({
   relatedRecordId,
   module,
   operationType,
-}) => AuditLog.create({
-  action,
-  userId,
-  userRole,
-  relatedRecordId: String(relatedRecordId),
-  module,
-  operationType,
-})
+  session,
+}) => {
+  const entry = {
+    action,
+    userId,
+    userRole,
+    relatedRecordId: String(relatedRecordId),
+    module,
+    operationType,
+  }
+
+  if (!session) {
+    return AuditLog.create(entry)
+  }
+
+  const [createdEntry] = await AuditLog.create([entry], { session })
+  return createdEntry
+}
